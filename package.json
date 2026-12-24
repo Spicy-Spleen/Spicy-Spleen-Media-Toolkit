@@ -1,0 +1,88 @@
+{
+  "name": "spicyspleen-video-converter",
+  "version": "1.0.0",
+  "description": "Tools for video, audio, transparency, images and Stream Deck media.",
+  "main": "dist/electron/main/main.js",
+  "scripts": {
+    "build:main": "tsc -p tsconfig.main.json",
+    "build:renderer": "vite build",
+    "build": "npm run build:main && npm run build:renderer",
+    "start": "npm run build && electron .",
+    "typecheck": "tsc -p tsconfig.main.json --noEmit && tsc -p tsconfig.renderer.json",
+    "test": "vitest run",
+    "dist": "npm run clean && npm run build && npm run guide && electron-builder --win",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "guide": "node scripts/build-guide.js"
+  },
+  "author": "Spicy Spleen",
+  "license": "GPL-3.0-or-later",
+  "type": "commonjs",
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "electron": "45.4.1",
+    "electron-builder": "26.18.1",
+    "typescript": "7.0.2",
+    "vite": "8.3.8",
+    "vitest": "5.1.1"
+  },
+  "productName": "Spicy Spleen Media Toolkit",
+  "private": true,
+  "build": {
+    "appId": "com.spicyspleen.videoconverter",
+    "productName": "Spicy Spleen Media Toolkit",
+    "copyright": "Code: GPL-3.0-or-later. Spicy Spleen name, mascot and logo (c) Spicy Spleen, all rights reserved.",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "assets/icon.ico",
+      "assets/icon_256.png",
+      "assets/langolier_128.png",
+      "package.json",
+      "assets/mascot_96.png"
+    ],
+    "asarUnpack": [
+      "dist/electron/main/songWorker.js",
+      "dist/electron/main/songMeasure.js",
+      "dist/electron/shared/clipCutter/beats.js"
+    ],
+    "extraFiles": [
+      {
+        "from": "LICENSE",
+        "to": "LICENSE.txt"
+      },
+      {
+        "from": "THIRD_PARTY_NOTICES.txt",
+        "to": "THIRD_PARTY_NOTICES.txt"
+      },
+      {
+        "from": "release-extras",
+        "to": ".",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "executableName": "SpicySpleen",
+      "target": [
+        "portable",
+        "zip"
+      ]
+    },
+    "portable": {
+      "artifactName": "SpicySpleen-Media-Toolkit-${version}-portable.${ext}"
+    },
+    "artifactName": "SpicySpleen-Media-Toolkit-${version}-win.${ext}"
+  }
+}

@@ -1,0 +1,117 @@
+/*
+  SpicySpleen theme. Every color, font and size the app uses lives here,
+  so the look can be changed without touching any screen.
+*/
+:root {
+  /* Backgrounds (dark navy) */
+  --bg-app: #0b1424;
+  --bg-sidebar: #0d182b;
+  --bg-panel: #111f36;
+  --bg-panel-raised: #16284a;
+  --bg-input: #0e1a2f;
+
+  /* Brand accents */
+  --accent: #ff7a2b;           /* rust orange: primary actions, active section */
+  --accent-hover: #ff9150;
+  --accent-text: #1a0d04;      /* text on orange buttons */
+  --accent-glow: rgba(255, 122, 43, 0.22);
+  --electric: #2ec5ff;         /* electric blue: outlines, progress, corner brackets */
+  --electric-dim: rgba(46, 197, 255, 0.35);
+
+  /* My Tools card colours (the user picks one per tool) */
+  --tool-orange: #ff7a2b;
+  --tool-blue: #2ec5ff;
+  --tool-green: #3ddc84;
+  --tool-purple: #a67bff;
+  --ai: #a67bff;               /* Clip Cutter: the AI's suggestions (ghost marks, list badge) */
+  --ai-dim: rgba(166, 123, 255, 0.16);
+  --ai-text: #140c24;          /* text on purple */
+  --ai-bg-dark: rgba(20, 12, 36, 0.85); /* AI items over the picture: "AI Preview: On" switch, AI Preview bar */
+  --ai-light: #d6c4ff;         /* light purple text on --ai-bg-dark */
+  --ai-line-soft: rgba(166, 123, 255, 0.45); /* note box outline in the AI Preview bar */
+  --ai-input-bg: rgba(10, 6, 20, 0.7);
+  --ai-placeholder: rgba(214, 196, 255, 0.55);
+  /* AI Assist (Clip Cutter): the button's hover tint and the steps panel (round 2 review #9: moved from app.css) */
+  --ai-hover: rgba(166, 123, 255, 0.26);
+  --ai-panel-bg: #141a33;
+  --ai-panel-shadow: 0 12px 40px rgba(0, 0, 0, 0.8);
+  --ai-heading: #c9b2ff;
+  --ai-heading-hover: #e2d6ff;
+  --ai-rule: #2c2a55;
+  --moment: #ffd23f;           /* Clip Cutter: the owner's moments (★ on the timeline, yellow on the AI sheets) */
+  --moment-dim: rgba(255, 210, 63, 0.14);
+  --tool-pink: #ff5fa2;
+  --tool-yellow: #ffd23f;
+  --tool-silver: #c9d4e3;
+
+  /* Text (silver) */
+  --text: #d9e1ec;
+  --text-strong: #f4f7fb;
+  --text-muted: #8a9ab3;
+  --overlay-dark: rgba(8, 14, 25, 0.82); /* Compare: labels laid over the pictures */
+
+  /* Status */
+  --ok: #3ddc84;
+  --warn: #ffb547;
+  --error: #ff5a5f;
+  --support-heart: #ff4757;     /* About → "Support on Ko-fi": the heart fills with this on hover/focus/press */
+
+  /* Lines */
+  --border: #233a5e;
+  --border-strong: #2f4c78;
+
+  /* Fonts. Bahnschrift ships with Windows 10/11 and gives the squared industrial look. */
+  --font-heading: "Bahnschrift", "Segoe UI", sans-serif;
+  --font-body: "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, monospace;
+
+  /* Shape and spacing */
+  --radius: 6px;
+  --radius-small: 4px;
+  --bracket-size: 14px;
+  --bracket-width: 2px;
+  --gap: 16px;
+  --sidebar-width: 220px;
+  --header-height: 58px;
+  --motion: 150ms;
+
+  /* Name for Kodi page (docs/mockups/kodi_v2.html). Orange, fonts and buttons stay the app's own. */
+  --kodi-label: #7a8999;        /* small capital labels: SHOW, WHERE THE FILES GO, NOW… (lightened for 4.5:1) */
+  --kodi-hint: #7d8b9b;
+  --kodi-meta: #9baabb;
+  --kodi-old: #8a97a6;          /* the current file name */
+  --kodi-new: #f2f6fa;          /* the new name (bold) */
+  --kodi-mono: #8fd6ff;         /* paths */
+  --kodi-arrow: #5a6b81;        /* the → between names (lightened for 3:1) */
+  --kodi-accent-soft: #ffb27a;  /* orange text on dark: current step, chosen button, conversion line */
+  --kodi-accent-tint: rgba(255, 122, 43, 0.13);
+  --kodi-accent-line: rgba(255, 122, 43, 0.4);
+  --kodi-ok-bg: #16351f;
+  --kodi-ok: #7fe0a0;
+  --kodi-ok-line: #2e6b42;
+  --kodi-ok-tint: #111a14;
+  --kodi-warn-bg: #3a2a12;
+  --kodi-warn: #ffc070;
+  --kodi-warn-tint: #1c1610;    /* rows and the notice strip that need a decision */
+  --kodi-mut-bg: #1f2730;
+  --kodi-bad-bg: #3a1618;
+  --kodi-bad: #ff8a8e;
+  --kodi-chip-line: rgba(79, 195, 255, 0.4);
+  --kodi-row-line: #18212c;
+  --kodi-tip-bg: #0f1a2b;         /* tooltip behind an ⓘ */
+}
+
+/* ---------- Library tint ----------
+   LIBRARY pages (Name for Kodi) are a little darker than the rest of the app, in the app's own
+   navy (hue 218, the same as --bg-app and the sidebar; only the lightness is lower). (The sidebar
+   heading colours are no longer part of the tint: see "Sidebar groups" in app.css.) Always on (owner, 2026-11-24):
+   the app sets data-library-tint="on"; delete this block to turn it off.
+   Text on these colours was checked for WCAG AA (2026-11-24; see NOTES.md).
+   Change the values here; delete this block to remove the tint altogether. */
+.app.area-library[data-library-tint="on"] {
+  --page-bg: #080e19;            /* --bg-app #0b1424 darker (lightness 9.2% -> 6.5%) */
+  --card-bg: #0d1829;            /* --bg-panel #111f36 darker; about the sidebar's colour */
+  --card-raised: #101d35;        /* --bg-panel-raised darker */
+  --card-border: #1a2b47;        /* --border darker */
+  --card-border-strong: #243a5c; /* --border-strong darker */
+}

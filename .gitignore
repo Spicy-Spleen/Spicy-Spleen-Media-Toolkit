@@ -1,0 +1,38 @@
+node_modules/
+dist/
+release/
+*.log
+
+# Video files never go in git.
+# (.ts and .mts are NOT listed: those are also this project's TypeScript source files.)
+*.mp4
+*.m4v
+*.mkv
+*.avi
+*.mov
+*.webm
+*.wmv
+*.flv
+*.mpg
+*.mpeg
+*.m2ts
+*.vob
+*.3gp
+*.ogv
+*.ogm
+*.divx
+*.f4v
+*.rmvb
+*.asf
+
+# Built by scripts/build-guide.js for the release (the guide sources are in docs/guide)
+release-extras/
+
+# A zip of the screenshot folder (the PNGs themselves are tracked)
+docs/screenshots/screenshots.zip
+
+# Photoshop working files (e.g. the Ko-fi banner layers) stay outside git; export PNGs instead.
+*.psd
+
+# Python caches (from running the dev scripts in scripts/)
+__pycache__/

@@ -1,0 +1,8548 @@
+/* Layout and components. Colors and fonts come only from theme.css variables. */
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg-app);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  user-select: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  grid-template-rows: var(--header-height) 1fr;
+  height: 100%;
+}
+
+/* ---------- Title bar ---------- */
+
+.titlebar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px;
+  background: var(--bg-sidebar);
+  border-bottom: 1px solid var(--electric-dim);
+}
+
+.titlebar-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.6));
+}
+
+.brand {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: 1.5px;
+  color: var(--text-strong);
+  font-style: italic;
+}
+
+.brand-slash {
+  font-family: var(--font-heading);
+  font-size: 30px;
+  color: var(--accent);
+}
+
+.brand-sub {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  color: var(--text-strong);
+}
+
+.titlebar-spacer {
+  flex: 1;
+}
+
+.status-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  font-size: 15px;
+  color: var(--text-strong);
+  cursor: pointer;
+}
+
+.status-pill:hover {
+  background: var(--bg-panel);
+}
+
+.status-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.status-pill.ready .status-dot {
+  background: var(--ok);
+  box-shadow: 0 0 8px var(--ok);
+}
+
+.status-pill.missing .status-dot {
+  background: var(--error);
+  box-shadow: 0 0 8px var(--error);
+}
+
+/* ---------- Sidebar ---------- */
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 0;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border);
+}
+
+.sidebar-spacer {
+  flex: 1;
+}
+
+/* The icon never shrinks, so a label on two lines starts where the one-line labels start. */
+.nav-item > svg {
+  flex: none;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 13px 24px;
+  border: 0;
+  border-left: 4px solid transparent;
+  background: transparent;
+  color: var(--text);
+  font-size: 17px;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--motion);
+}
+
+.nav-item:hover:not(:disabled):not(.active) {
+  background: var(--bg-panel);
+}
+
+.nav-item:disabled {
+  color: var(--text-muted);
+  opacity: 0.6;
+  cursor: default;
+}
+
+.nav-item.active {
+  border-left-color: var(--accent);
+  background: linear-gradient(90deg, var(--accent-glow), transparent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ---------- Main area ---------- */
+
+.main {
+  padding: 18px 24px 20px;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.main > div {
+  height: 100%;
+}
+
+.tool-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  min-height: 0;
+}
+
+.page-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: none;
+}
+
+.page-heading-icon {
+  display: flex;
+  color: var(--accent);
+}
+
+.page-heading h1 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--text-strong);
+  /* A fixed line height: characters from a fallback font (the → in "Subtitles → SRT") would
+     otherwise make the line taller and push the page down. */
+  line-height: 48px;
+  height: 48px;
+  white-space: nowrap;
+}
+
+.page-heading-divider {
+  width: 1px;
+  height: 30px;
+  background: var(--border-strong);
+}
+
+.page-heading-sub {
+  font-size: 19px;
+}
+
+/* One plain sentence under a tool's heading (tools that are easy to mix up). */
+.page-tagline {
+  margin: -6px 0 0;
+  color: var(--text-muted);
+  font-size: 14.5px;
+}
+
+/* docs/26 B: the quiet "Only need a different file type?" line on Shrink and Prepare for Upload. */
+.tool-aside {
+  font-size: 13px;
+}
+
+.tool-aside-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--electric);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.tool-aside-link:hover,
+.tool-aside-link:focus-visible {
+  color: var(--text-strong);
+  outline: none;
+}
+
+/* ---------- Panels with thin blue corner brackets ---------- */
+
+.panel {
+  position: relative;
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+}
+
+.bracketed {
+  background-image:
+    linear-gradient(var(--electric), var(--electric)), linear-gradient(var(--electric), var(--electric)),
+    linear-gradient(var(--electric), var(--electric)), linear-gradient(var(--electric), var(--electric)),
+    linear-gradient(var(--electric), var(--electric)), linear-gradient(var(--electric), var(--electric)),
+    linear-gradient(var(--electric), var(--electric)), linear-gradient(var(--electric), var(--electric));
+  background-repeat: no-repeat;
+  background-size:
+    var(--bracket-size) var(--bracket-width), var(--bracket-width) var(--bracket-size),
+    var(--bracket-size) var(--bracket-width), var(--bracket-width) var(--bracket-size),
+    var(--bracket-size) var(--bracket-width), var(--bracket-width) var(--bracket-size),
+    var(--bracket-size) var(--bracket-width), var(--bracket-width) var(--bracket-size);
+  background-position:
+    top left, top left, top right, top right,
+    bottom left, bottom left, bottom right, bottom right;
+}
+
+.narrow-panel {
+  max-width: 900px;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.panel-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  flex: 1;
+  font-family: var(--font-heading);
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.panel-body {
+  padding: 20px 22px;
+}
+
+.panel-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 0 22px 20px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* ---------- Tool layout: files | settings ---------- */
+
+.tool-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(340px, 1fr);
+  gap: 14px;
+  flex: 1;
+  min-height: 0;
+}
+
+.files-panel,
+.settings-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.files-panel.drag-over {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-glow) inset;
+}
+
+.file-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+}
+
+.drop-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 100%;
+  min-height: 200px;
+  border: 2px dashed var(--border-strong);
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  font-size: 17px;
+}
+
+.drop-zone p {
+  margin: 0;
+}
+
+.drop-zone svg {
+  color: var(--electric);
+  margin-bottom: 8px;
+}
+
+.drop-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+/* ---------- File rows ---------- */
+
+.file-row {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr) minmax(170px, 0.8fr) 36px;
+  align-items: center;
+  gap: 16px;
+  padding: 8px;
+  margin-bottom: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-panel-raised);
+}
+
+.file-row.running {
+  border-color: var(--electric);
+  box-shadow: 0 0 12px var(--electric-dim);
+}
+
+.thumb {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 168px;
+  height: 94px;
+  overflow: hidden;
+  border-radius: var(--radius-small);
+  background: var(--bg-input);
+  color: var(--text-muted);
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumb-duration {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.75);
+  color: var(--text-strong);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.file-info {
+  min-width: 0;
+}
+
+.file-name {
+  overflow: hidden;
+  color: var(--text-strong);
+  font-size: 17px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-size {
+  margin-top: 4px;
+  font-size: 15px;
+}
+
+.file-meta {
+  margin-top: 3px;
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+.arrow {
+  color: var(--text-muted);
+}
+
+.file-status {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 16px;
+}
+
+.status-muted {
+  color: var(--text-muted);
+}
+
+.status-ok {
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.status-error {
+  color: var(--error);
+  font-weight: 600;
+}
+
+.status-done {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.saving {
+  padding-left: 26px;
+  color: var(--ok);
+  font-size: 17px;
+}
+
+.saving.bigger {
+  color: var(--warn);
+}
+
+.pct {
+  color: var(--electric);
+}
+
+.link-like {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.status-running {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.row-progress {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--bg-input);
+}
+
+.row-progress > div {
+  height: 100%;
+  border-radius: 5px;
+  background: var(--electric);
+  transition: width 200ms linear;
+}
+
+.row-progress.indeterminate > div {
+  animation: slide 1.2s ease-in-out infinite;
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(340%);
+  }
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.badge-warn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border: 1px solid var(--warn);
+  border-radius: var(--radius);
+  color: var(--text-strong);
+  font-size: 12.5px;
+}
+
+.badge-warn svg {
+  color: var(--warn);
+}
+
+/* Notes and warnings (owner, 2026-11-25; docs/10_Notes_and_warnings.md). Info: the app did something
+   the user probably didn't expect: quiet, one line, no button. A warning may carry a "Use …" fix. */
+.badge-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+.badge-info svg {
+  flex: none;
+  color: var(--electric);
+}
+
+.notice-warning {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+
+.notice-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.notice-line svg {
+  flex: none;
+}
+
+.notice-fix {
+  margin-left: 6px;
+  padding: 2px 10px;
+  font-size: 12.5px;
+}
+
+.notice-recommended {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+/* More help behind an (i) on a note (e.g. what to start from instead). */
+.notice-detail {
+  margin-left: 4px;
+  color: var(--electric);
+  cursor: help;
+}
+
+.choice-detail {
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+/* ---------- Row menu ---------- */
+
+.row-menu-wrap {
+  position: relative;
+  align-self: start;
+  margin-top: 26px;
+}
+
+.icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  background: var(--bg-panel);
+}
+
+.row-menu {
+  position: absolute;
+  right: 0;
+  top: 36px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  min-width: 190px;
+  padding: 6px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bg-panel);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.row-menu button {
+  padding: 9px 12px;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.row-menu button:hover:not(:disabled) {
+  background: var(--bg-panel-raised);
+}
+
+.row-menu button:disabled {
+  color: var(--text-muted);
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ---------- Settings panel ---------- */
+
+.locked-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.locked-note svg {
+  color: var(--warn);
+}
+
+.settings-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 18px 16px;
+}
+
+.option-row {
+  display: grid;
+  grid-template-columns: 116px 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.option-label {
+  color: var(--text-strong);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.option-control {
+  min-width: 0;
+}
+
+.select,
+.input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bg-input);
+  color: var(--text-strong);
+  font-family: var(--font-body);
+  font-size: 15px;
+}
+
+.select:focus,
+.input:focus {
+  outline: none;
+  border-color: var(--electric);
+}
+
+.select:disabled,
+.input:disabled {
+  opacity: 0.6;
+}
+
+.input-number {
+  width: 100px;
+}
+
+.segmented {
+  display: flex;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+}
+
+.segment {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  padding: 7px 4px;
+  border: 0;
+  border-right: 1px solid var(--border-strong);
+  background: var(--bg-input);
+  color: var(--text);
+  font-size: 14.5px;
+  cursor: pointer;
+}
+
+.segment:last-child {
+  border-right: 0;
+}
+
+.segment small {
+  color: var(--text-muted);
+  font-size: 10.5px;
+}
+
+.segment.selected {
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.segment.selected small {
+  color: var(--accent-text);
+}
+
+.segment:disabled {
+  cursor: default;
+}
+
+.segment:disabled:not(.selected) {
+  opacity: 0.6;
+}
+
+.radio-pair {
+  display: flex;
+  gap: 18px;
+}
+
+.radio {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.radio input {
+  display: none;
+}
+
+.radio-dot {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border: 2px solid var(--text-muted);
+  border-radius: 50%;
+}
+
+.radio.selected .radio-dot {
+  border-color: var(--accent);
+  background: radial-gradient(var(--accent) 45%, transparent 50%);
+}
+
+.radio-text {
+  display: flex;
+  flex-direction: column;
+  font-size: 16px;
+}
+
+.radio-text small {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.radio.disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.toggle {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+}
+
+.toggle input {
+  position: absolute;
+  opacity: 0;
+}
+
+.toggle-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: var(--border-strong);
+  transition: background var(--motion);
+}
+
+.toggle-track::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--text-strong);
+  transition: transform var(--motion);
+}
+
+.toggle input:checked + .toggle-track {
+  background: var(--accent);
+}
+
+.toggle input:checked + .toggle-track::after {
+  transform: translateX(20px);
+}
+
+.advanced-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 0;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-strong);
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.advanced-toggle svg {
+  transition: transform var(--motion);
+}
+
+.rot90 {
+  transform: rotate(90deg);
+}
+
+.advanced .option-row {
+  padding: 9px 0;
+}
+
+.advanced .option-label {
+  font-size: 14px;
+}
+
+.summary-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bg-input);
+  font-size: 15px;
+}
+
+/* ---------- Output bar ---------- */
+
+.output-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+  padding: 12px 18px;
+}
+
+/* As wide as its longest choice (docs/29 #2: "Converted_Images folder beside your files"). */
+.output-bar .select {
+  width: 230px;
+}
+
+.output-bar .select.save-to-same {
+  flex: none;
+  width: auto;
+  min-width: 230px;
+  max-width: 340px;
+}
+
+.input-short {
+  width: 140px !important;
+}
+
+.btn-path {
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+}
+
+.bar-label {
+  color: var(--text-strong);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.bar-divider {
+  width: 1px;
+  height: 28px;
+  background: var(--border-strong);
+}
+
+.bar-divider.tall {
+  height: 48px;
+}
+
+.output-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding: 8px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bg-input);
+  color: var(--text-strong);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  user-select: text;
+}
+
+.originals-ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ok);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.notice-bar {
+  flex: none;
+  padding: 9px 14px;
+  border-left: 3px solid var(--electric);
+  border-radius: var(--radius-small);
+  background: var(--bg-panel-raised);
+}
+
+/* The broken-settings message (docs/25 step 2): above every page until OK. */
+.settings-notice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.notice-bar.error {
+  border-left-color: var(--error);
+  color: var(--text-strong);
+}
+
+/* A warning with a fix (e.g. GPU not available: Use CPU). */
+.notice-bar.warning {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-left-color: var(--warn);
+  color: var(--text-strong);
+}
+
+.notice-bar.warning svg {
+  color: var(--warn);
+}
+
+/* ---------- Sample (Shrink, docs/11) ---------- */
+
+.status-sampling {
+  color: var(--electric);
+}
+
+.row-menu button.row-menu-sample {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-strong);
+  font-weight: 600;
+}
+
+.row-menu-hint {
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* Why Sample is greyed, beside it (a hover tip alone is easy to miss). */
+.sample-reason {
+  max-width: 260px;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  text-align: right;
+}
+
+.sample-bar-icon {
+  display: flex;
+  color: var(--electric);
+}
+
+/* ---------- Compare (docs/11, 33_3 to 33_5) ---------- */
+
+.compare-panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* One line: a long file name ends in "…" (the whole name on hover); the spot always shows. */
+.cmp-title {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.cmp-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cmp-where {
+  flex: none;
+}
+
+.cmp-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cmp-seg {
+  flex: none;
+}
+
+.cmp-seg .segment {
+  flex: none;
+  flex-direction: row;
+  padding: 5px 12px;
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+
+.cmp-label {
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+.cmp-spacer {
+  flex: 1;
+}
+
+/* The pictures and their hint, centred in the space left (whole frame at 1x, decision 11). */
+.cmp-stage {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 0;
+  padding: 8px 8px 2px;
+  overflow: hidden;
+}
+
+.cmp-pics {
+  display: flex;
+  gap: 8px;
+}
+
+/* A picture with its caption under it (owner's drawing, Compare polish 2026-11-26). */
+.cmp-col {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cmp-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  height: 44px;
+  padding: 5px 2px 0;
+}
+
+.cmp-caption-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.cmp-caption-name strong {
+  overflow: hidden;
+  color: var(--text-strong);
+  font-size: 13.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cmp-caption-numbers {
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A preset's colour dot before its name (the preset's My Tools card colour). */
+.cmp-dot {
+  display: inline-block;
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: var(--tool-color, var(--accent));
+  vertical-align: 1px;
+}
+
+/* "× Remove" at the right of the caption: a quiet link, not a button. */
+.cmp-remove {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 3px;
+  margin-left: auto;
+  padding: 0 2px;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.cmp-remove:hover:not(:disabled) {
+  color: var(--text-strong);
+  text-decoration: underline;
+}
+
+.cmp-remove:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Wipe: one picture, the left side's caption on the left and the right side's on the right. */
+.cmp-caption-pair {
+  display: flex;
+  gap: 24px;
+}
+
+.cmp-caption-pair .cmp-caption {
+  flex: 1 1 0;
+}
+
+.cmp-caption.right {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.cmp-caption.right .cmp-caption-name {
+  flex-direction: row-reverse;
+}
+
+.cmp-caption.right .cmp-remove {
+  margin-right: auto;
+  margin-left: 0;
+}
+
+.cmp-pic {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-small);
+  background: #000;
+  touch-action: none;
+  user-select: none;
+}
+
+.cmp-pic.grab {
+  cursor: grab;
+}
+
+.cmp-pic.flip {
+  cursor: pointer;
+}
+
+.cmp-img {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+}
+
+/* Zoomed in, every picture pixel stays a sharp square (no smoothing hides the artifacts). */
+.cmp-img.pixels {
+  image-rendering: pixelated;
+}
+
+.cmp-cap {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: var(--radius-small);
+  background: var(--overlay-dark);
+  color: var(--text-strong);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+/* The label's ▾: a real menu laid over the label, so clicking anywhere on it opens the menu. */
+.cmp-cap select {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.cmp-cap svg {
+  color: var(--electric);
+}
+
+.cmp-cap-right .cmp-cap {
+  left: auto;
+  right: 8px;
+}
+
+.cmp-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--electric);
+  box-shadow: 0 0 8px var(--electric);
+  pointer-events: none;
+}
+
+.cmp-handle {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  border: 2px solid var(--electric);
+  border-radius: 50%;
+  background: var(--bg-panel-raised);
+  color: var(--electric);
+  font-size: 12px;
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.cmp-map {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 2;
+  width: 112px;
+  border: 1px solid var(--border-strong);
+  background: #000;
+  cursor: pointer;
+}
+
+.cmp-map img {
+  display: block;
+  width: 100%;
+  opacity: 0.75;
+}
+
+.cmp-map i {
+  position: absolute;
+  border: 1.5px solid var(--accent);
+  pointer-events: none;
+}
+
+/* Labels over the pictures (HDR tone-mapped, shown at 1920 px wide). */
+.cmp-labels {
+  position: absolute;
+  top: 4px;
+  z-index: 3;
+  display: flex;
+  gap: 8px;
+}
+
+.cmp-hdr {
+  padding: 2px 10px;
+  border: 1px solid var(--electric);
+  border-radius: 999px;
+  background: var(--bg-panel-raised);
+  color: var(--text-strong);
+  font-size: 12px;
+}
+
+.cmp-hint {
+  color: var(--text-muted);
+  font-size: 11.5px;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.cmp-failed {
+  color: var(--warn);
+}
+
+.cmp-time {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 2px 16px 4px;
+}
+
+.cmp-time input {
+  flex: 1;
+  accent-color: var(--electric);
+}
+
+.cmp-clock {
+  min-width: 150px;
+  color: var(--text-strong);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.cmp-foot {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 6px 16px;
+  border-top: 1px solid var(--border);
+}
+
+.cmp-est {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.cmp-foot-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.cmp-muted,
+.cmp-reason {
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 400;
+}
+
+.cmp-message {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+  font-size: 12.5px;
+}
+
+.cmp-message svg {
+  color: var(--electric);
+}
+
+/* ---------- Batch bar ---------- */
+
+.batch-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: none;
+  min-height: 86px;
+  padding: 14px 18px;
+}
+
+.batch-title {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  max-width: 300px;
+  font-size: 15px;
+}
+
+.batch-title strong {
+  color: var(--text-strong);
+  font-size: 17px;
+}
+
+.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.batch-spacer {
+  flex: 1;
+}
+
+.batch-progress {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 200px;
+  font-size: 15px;
+}
+
+.batch-track {
+  position: relative;
+  /* Owner, 2026-11-25: the gap from the "Overall batch" text down to the mascot equals the gap from
+     the mascot down to the panel's inside bottom edge: 6.5 px each, measured on screen at 1384 and
+     1920 wide (with the label 1 px up, below). Relative offsets change no layout, so the panel and
+     the gaps around it stay the same. */
+  top: -5px;
+  /* 16 px (was 12): the 10.5 px film frames sit in its middle with ~2.75 px of dark above and below
+     (owner, 2026-11-25). */
+  height: 16px;
+  margin-right: 30px;
+  border-radius: 8px;
+  background: var(--bg-input);
+}
+
+/* The "Overall batch" label, 1 px up (the equal-gaps rule above). */
+.batch-progress > span {
+  position: relative;
+  top: -1px;
+}
+
+.batch-fill {
+  height: 100%;
+  border-radius: 8px;
+  background: var(--electric);
+  transition: width 400ms linear;
+}
+
+.langolier {
+  position: absolute;
+  top: 50%;
+  width: 46px;
+  height: 46px;
+  transform: translateY(-50%);
+  transition: left 400ms linear;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
+}
+
+.langolier.chomping {
+  animation: chomp 0.5s ease-in-out infinite;
+}
+
+@keyframes chomp {
+  0%,
+  100% {
+    transform: translateY(-50%) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translateY(-55%) rotate(-7deg) scale(1.06);
+  }
+}
+
+/* ---------- Batch bar: the chomp loop (owner, 2026-11-25) ----------
+   The mascot steps through assets/chomp_loop.png (19 frames, 96 px = 2x; made by
+   scripts/mascot-frames.py) at 24 fps while the batch runs; paused or finished it shows frame 1
+   (mouth closed). The food: film frames (the app's film icon, 14 px, --electric), each its own
+   element on ONE path locked to the chomp cycle and spaced exactly one chomp apart (see "Food"
+   below). Decoration only (aria-hidden, no events); never touches the progress numbers. Windows
+   "Show animations" off (prefers-reduced-motion): still closed mascot, no food. */
+.chomp-mascot {
+  --chomp-frames: 19;
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  width: 48px;
+  height: 48px;
+  transform: translateY(-50%);
+  background: url("../../../assets/chomp_loop.png") 0 0 / calc(48px * var(--chomp-frames)) 48px no-repeat;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
+  transition: left 400ms linear;
+  pointer-events: none;
+}
+
+.batch-track.chomping .chomp-mascot {
+  animation: chomp-loop calc(1s * var(--chomp-frames) / 24) steps(var(--chomp-frames)) infinite;
+}
+
+@keyframes chomp-loop {
+  to {
+    background-position-x: calc(-48px * var(--chomp-frames));
+  }
+}
+
+/* Food (owner, 2026-11-25). Each film frame (.chomp-food; ToolScreen.tsx makes as many as fill the
+   track, from its width, and updates on resize) sits --d spacings from the stop point when still.
+   All of them run one chomp on repeat (a conveyor belt: slide one spacing on frames 3-12, jump back
+   one spacing as the next chomp starts, which can't be seen because the frames are identical); the
+   leading one (--d 1) has its own animation: in front of him from his lips, never taller than the
+   measured gap between his teeth, gone from frame 17. Stop point, sizes, the film frames' line and
+   the mascot's lift are written by scripts/chomp-food-keyframes.py (generated block below). Element j runs j cycles ahead
+   (animation-delay), so they are exactly one chomp apart; the container clips them at the end of
+   the bar. Not chomping: no animation, each frame rests at its frame-1 place (the same as the
+   path's start), so starting again stays in sync with the mascot. */
+.chomp-foods {
+  --food-step: calc(14px * 40 / 24);
+  position: absolute;
+  top: -18px;
+  right: 0;
+  bottom: -18px;
+  left: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.chomp-food {
+  position: absolute;
+  z-index: 1;
+  /* left and top: in the generated block below (the stop point and the teeth's centre line) */
+  width: 14px;
+  height: 14px;
+  translate: calc(var(--d) * var(--food-step)) 0;
+  transform-origin: 50% 50%;
+  background-color: var(--electric);
+  mask: var(--food-icon) center / 14px 14px no-repeat;
+  transition: left 400ms linear;
+}
+
+.chomp-foods {
+  --food-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4h16v16H4zM8 4v16M16 4v16M4 8h4M4 12h4M4 16h4M16 8h4M16 12h4M16 16h4'/%3E%3C/svg%3E");
+}
+
+/* The frame that starts at the far end fades in during its first slide. */
+.batch-track.chomping .chomp-food {
+  animation: chomp-food calc(19s / 24) linear infinite;
+}
+
+.batch-track.chomping .chomp-food:first-child {
+  animation-name: chomp-food-lead;
+}
+
+/* chomp-food keyframes: generated by scripts/chomp-food-keyframes.py */
+/* Stop x 40.2, teeth centre line y 25.5 (of 48), sizes measured per frame. */
+.chomp-mascot {
+  /* his teeth's centre line (y 25.5 of 48) on the track's middle, where the film frames are */
+  transform: translateY(calc(-50% - 1.5px));
+}
+
+.chomp-food {
+  left: calc(var(--chomp-x) + 33.2px);
+  top: calc(50% - 7px);
+}
+
+@keyframes chomp-food {
+  0%,
+  10.5263% {
+    translate: calc(var(--d) * var(--food-step)) 0;
+  }
+  63.1579%,
+  100% {
+    translate: calc((var(--d) - 1) * var(--food-step)) 0;
+  }
+}
+
+@keyframes chomp-food-lead {
+  0.0% {
+    translate: calc(1 * var(--food-step)) 0;
+    scale: 1 1;
+    opacity: 1;
+    z-index: 1;
+  }
+  10.5263% {
+    translate: calc(1 * var(--food-step)) 0;
+    scale: 1 1;
+    opacity: 1;
+    z-index: 1;
+  }
+  15.7895% {
+    translate: calc(0.9 * var(--food-step)) 0;
+    scale: 1 1;
+    opacity: 1;
+    z-index: 1;
+  }
+  21.0526% {
+    translate: calc(0.8 * var(--food-step)) 0;
+    scale: 1 1.0;
+    opacity: 1;
+    z-index: 1;
+  }
+  26.3158% {
+    translate: calc(0.7 * var(--food-step)) 0;
+    scale: 1 1.0;
+    opacity: 1;
+    z-index: 1;
+  }
+  31.5789% {
+    translate: calc(0.6 * var(--food-step)) 0;
+    scale: 1 1.0;
+    opacity: 1;
+    z-index: 1;
+  }
+  36.8421% {
+    translate: calc(0.5 * var(--food-step)) 0;
+    scale: 1 1.0;
+    opacity: 1;
+    z-index: 1;
+  }
+  42.1053% {
+    translate: calc(0.4 * var(--food-step)) 0;
+    scale: 1 1.0;
+    opacity: 1;
+    z-index: 1;
+  }
+  42.1054% {
+    translate: calc(0.4 * var(--food-step)) 0;
+    scale: 1 0.95;
+    opacity: 1;
+    z-index: 3;
+  }
+  47.3684% {
+    translate: calc(0.3 * var(--food-step)) 0;
+    scale: 1 0.95;
+    opacity: 1;
+    z-index: 3;
+  }
+  52.6316% {
+    translate: calc(0.2 * var(--food-step)) 0;
+    scale: 1 0.95;
+    opacity: 1;
+    z-index: 3;
+  }
+  52.6317% {
+    translate: calc(0.2 * var(--food-step)) 0;
+    scale: 1 0.76;
+    opacity: 1;
+    z-index: 3;
+  }
+  57.8947% {
+    translate: calc(0.1 * var(--food-step)) 0;
+    scale: 1 0.76;
+    opacity: 1;
+    z-index: 3;
+  }
+  63.1579% {
+    translate: calc(0.0 * var(--food-step)) 0;
+    scale: 1 0.76;
+    opacity: 1;
+    z-index: 3;
+  }
+  68.4211% {
+    translate: calc(0.0 * var(--food-step)) 0;
+    scale: 1 0.76;
+    opacity: 1;
+    z-index: 3;
+  }
+  68.4212% {
+    translate: calc(0.0 * var(--food-step)) 0;
+    scale: 1 0.57;
+    opacity: 1;
+    z-index: 3;
+  }
+  73.6842% {
+    translate: calc(0.0 * var(--food-step)) 0;
+    scale: 1 0.57;
+    opacity: 1;
+    z-index: 3;
+  }
+  73.6843% {
+    translate: calc(0.0 * var(--food-step)) 0;
+    scale: 1 0.0;
+    opacity: 1;
+    z-index: 3;
+  }
+  78.9474% {
+    translate: calc(0.0 * var(--food-step)) 0;
+    scale: 1 0.0;
+    opacity: 1;
+    z-index: 3;
+  }
+  84.2105% {
+    translate: calc(0.0 * var(--food-step)) 0;
+    scale: 1 0.0;
+    opacity: 1;
+    z-index: 3;
+  }
+  84.2106% {
+    translate: calc(0.0 * var(--food-step)) 0;
+    scale: 1 0.0;
+    opacity: 0;
+    z-index: 3;
+  }
+  89.4737% {
+    translate: calc(0.0 * var(--food-step)) 0;
+    scale: 1 0.0;
+    opacity: 0;
+    z-index: 3;
+  }
+  94.7368% {
+    translate: calc(0.0 * var(--food-step)) 0;
+    scale: 1 0.0;
+    opacity: 0;
+    z-index: 3;
+  }
+  100.0% {
+    translate: calc(0.0 * var(--food-step)) 0;
+    scale: 1 0.0;
+    opacity: 0;
+    z-index: 3;
+  }
+}
+/* end of generated chomp-food keyframes */
+
+@media (prefers-reduced-motion: reduce) {
+  .batch-track.chomping .chomp-mascot {
+    animation: none;
+  }
+
+  .chomp-mascot {
+    transition: none;
+  }
+
+  .chomp-foods {
+    display: none;
+  }
+}
+
+
+.batch-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.pause-note {
+  position: absolute;
+  right: 18px;
+  bottom: 4px;
+  color: var(--warn);
+  font-size: 12px;
+}
+
+.start-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.start-card h2 {
+  margin: 0 0 6px;
+  font-family: var(--font-heading);
+  color: var(--text-strong);
+}
+
+.start-card p {
+  margin: 0;
+}
+
+.start-later {
+  margin: 0;
+  padding: 0 22px 18px;
+}
+
+/* ---------- Content ---------- */
+
+.facts {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 12px 20px;
+  margin: 0;
+  user-select: text;
+}
+
+.facts dt {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.facts dd {
+  margin: 0;
+  word-break: break-all;
+}
+
+.strong {
+  color: var(--text-strong);
+  font-weight: 600;
+}
+
+.muted-strong {
+  color: var(--text);
+  font-weight: 400;
+}
+
+.mono,
+code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+.error-text {
+  color: var(--error);
+  font-weight: 600;
+  margin-top: 0;
+}
+
+.checked {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  color: var(--text-muted);
+  user-select: text;
+}
+
+.notice {
+  margin: 16px 0 0;
+  padding: 10px 14px;
+  border-left: 3px solid var(--electric);
+  background: var(--bg-panel-raised);
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: var(--radius);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--motion), border-color var(--motion);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.btn-big {
+  min-width: 130px;
+  padding: 12px 22px;
+  font-size: 18px;
+}
+
+.btn-primary {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.btn-outline {
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text);
+}
+
+.btn-outline:hover:not(:disabled) {
+  border-color: var(--electric);
+}
+
+.btn-accent-outline {
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--text-strong);
+}
+
+.btn-accent-outline:hover:not(:disabled) {
+  background: var(--accent-glow);
+}
+
+.btn-ghost {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.btn-ghost:hover {
+  color: var(--text);
+}
+
+.btn-danger {
+  border-color: var(--error);
+  color: var(--error);
+}
+
+/* ---------- Modal ---------- */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(3, 8, 16, 0.7);
+}
+
+.modal {
+  display: flex;
+  flex-direction: column;
+  width: min(900px, 90vw);
+  max-height: 80vh;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background-color: var(--bg-panel);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  color: var(--text-strong);
+}
+
+.modal-note {
+  margin: 12px 18px 0;
+  color: var(--text-muted);
+}
+
+.modal-text {
+  flex: 1;
+  margin: 12px 18px;
+  padding: 12px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  background: var(--bg-input);
+  color: var(--text-strong);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  white-space: pre-wrap;
+  word-break: break-all;
+  user-select: text;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 0 18px 16px;
+}
+
+/* ---------- Fixes after the first visual check ---------- */
+
+.batch-title.wide {
+  max-width: none;
+}
+
+.batch-progress {
+  gap: 18px;
+}
+
+.radio-text small {
+  white-space: nowrap;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid var(--bg-panel);
+  border-radius: 6px;
+  background: var(--border-strong);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--electric-dim);
+}
+
+.batch-progress {
+  gap: 22px;
+}
+
+.langolier {
+  width: 38px;
+  height: 38px;
+}
+
+.radio-pair {
+  gap: 12px;
+}
+
+/* ---------- Milestone 2: presets, track pickers, GPU ---------- */
+
+.inline-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.inline-form .select,
+.inline-form .input {
+  flex: 1;
+  min-width: 0;
+}
+
+.inline-form .btn {
+  padding: 7px 12px;
+}
+
+.field-error {
+  margin-top: 6px;
+  color: var(--error);
+  font-size: 13px;
+}
+
+.select-small {
+  padding: 5px 8px;
+  font-size: 13px;
+}
+
+.track-picker {
+  max-width: 100%;
+}
+
+.track-picker.needs {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.track-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.check input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}
+
+.option-row-sub {
+  padding-top: 0;
+}
+
+.radio-pair {
+  flex-wrap: wrap;
+}
+
+.radio.locked {
+  cursor: default;
+}
+
+.hw-list {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 10px 20px;
+  margin: 0;
+}
+
+.hw-list dt {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.hw-list dd {
+  margin: 0;
+}
+
+.hw-ok {
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.hw-no {
+  color: var(--text-muted);
+}
+
+.settings-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+/* ---------- Sound choice list ---------- */
+
+.choice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.choice-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.choice-item input {
+  display: none;
+}
+
+.choice-item.selected {
+  border-color: var(--accent);
+  background: var(--accent-glow);
+}
+
+.choice-item.selected .radio-dot {
+  border-color: var(--accent);
+  background: radial-gradient(var(--accent) 45%, transparent 50%);
+}
+
+.choice-item.locked {
+  cursor: default;
+}
+
+.choice-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.choice-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  color: var(--text-strong);
+  font-size: 15px;
+}
+
+.choice-text small {
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+.recommended {
+  padding: 1px 7px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.option-note {
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+/* ---------- Row choices and live details ---------- */
+
+.file-row {
+  position: relative;
+}
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.choice-line {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  align-items: center;
+  gap: 2px 8px;
+}
+
+.choice-kind {
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.choice-reason {
+  grid-column: 2;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  line-height: 1.3;
+}
+
+.details-toggle {
+  align-self: flex-start;
+  padding: 2px 10px;
+  border: 1px solid var(--electric-dim);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--electric);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.live-details {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(260px, 0.9fr) 1.1fr;
+  gap: 12px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--border);
+  user-select: text;
+}
+
+.live-details dl {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 4px 10px;
+  margin: 0;
+  font-size: 13px;
+}
+
+.live-details dt {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.live-details dd {
+  margin: 0;
+}
+
+.live-lines {
+  margin: 0;
+  max-height: 140px;
+  padding: 8px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  background: var(--bg-input);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+/* Choices and badges get their own full-width line under the file name. */
+.file-row .thumb {
+  grid-row: span 2;
+  align-self: start;
+}
+
+.row-extras {
+  grid-column: 2 / 4;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.row-extras .choice-line {
+  grid-template-columns: 70px minmax(0, 520px);
+}
+
+.row-extras .track-picker {
+  width: 100%;
+}
+
+.badge-warn {
+  align-self: flex-start;
+}
+
+.choice-item.unavailable {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ---------- Milestone 3: sections with tool tabs, file info, checks ---------- */
+
+.section-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  min-height: 0;
+}
+
+.section-tool {
+  flex: 1;
+  min-height: 0;
+}
+
+/* A tab with several tools (docs/25 step 1): the choice at its top ("Slice: Across Stream Deck keys | Into separate
+   images (grid)"), or "← Back" for a tool opened from another (Make a stencil). */
+.section-variants {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 10px 0 10px;
+}
+.section-variants-q {
+  color: var(--text-muted);
+  font-size: 14.5px;
+}
+.section-variants-seg .segment {
+  flex: none;
+  padding: 7px 16px;
+  white-space: nowrap;
+}
+.section-variants-title {
+  font-size: 15px;
+}
+.section-tool.with-variants {
+  display: flex;
+  flex-direction: column;
+}
+.section-variant {
+  flex: 1;
+  min-height: 0;
+}
+
+.tool-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: none;
+}
+
+.tool-tab {
+  padding: 7px 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tool-tab.active {
+  border-color: var(--accent);
+  background: var(--accent-glow);
+  color: var(--accent);
+}
+
+.tool-summary {
+  margin: 12px 0 4px;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.btn-small {
+  padding: 5px 12px;
+  font-size: 13px;
+}
+
+/* Subtitles → Add to a video: one line per SRT file on a video's row (docs/25 step 2). */
+.srt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.srt-line {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px 0 4px 10px;
+  border-left: 2px solid var(--border-strong);
+}
+.srt-line.broken {
+  border-left-color: var(--error);
+}
+.srt-head,
+.srt-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+.srt-remove {
+  margin-left: auto;
+}
+.srt-name {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 600;
+  font-size: 13px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.srt-lang {
+  width: 170px;
+}
+.srt-label {
+  width: 150px;
+}
+.srt-forced,
+.srt-charset {
+  display: inline-flex;
+  white-space: nowrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+.srt-problem {
+  color: var(--error);
+  font-size: 12.5px;
+}
+.srt-add {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.srt-add .needs {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.second-file {
+  justify-content: flex-start;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.second-file.needs {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.verify-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: var(--radius);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: help;
+}
+
+.verify-badge.pass {
+  border: 1px solid var(--ok);
+  color: var(--ok);
+}
+
+.verify-badge.fail {
+  border: 1px solid var(--error);
+  color: var(--error);
+}
+
+.done-summary {
+  padding-left: 26px;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.file-row.second-over {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-glow) inset;
+}
+
+/* ---------- Stream Deck grid preview ---------- */
+
+.deck-preview {
+  margin: 14px 0 0;
+}
+
+.deck-preview svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-small);
+  background: var(--bg-input);
+}
+
+.deck-empty {
+  fill: var(--bg-input);
+}
+
+.deck-checker {
+  fill: #6b7a90;
+  opacity: 0.35;
+}
+
+.deck-gap {
+  fill: #000;
+  opacity: 0.55;
+}
+
+.deck-gap-solid {
+  fill: #000;
+}
+
+.deck-key {
+  fill: none;
+  stroke: var(--electric);
+  stroke-width: 3;
+}
+
+.deck-key-label {
+  fill: var(--text-strong);
+  font-family: var(--font-mono);
+  font-size: 18px;
+  paint-order: stroke;
+  stroke: #000;
+  stroke-width: 3;
+}
+
+.deck-preview figcaption {
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+.deck-status.provisional {
+  color: var(--warn);
+}
+
+.deck-status.legacy {
+  color: var(--text-muted);
+}
+
+.section-tip {
+  align-self: center;
+  margin-left: auto;
+  max-width: 420px;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+/* ---------- Start screen and wizard ---------- */
+
+.start-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+/* docs/26 A: in a smaller window the questions get the room (eleven answers in two columns), Files and presets less. */
+@media (max-width: 1240px) {
+  .start-grid {
+    grid-template-columns: minmax(0, 1fr) 236px;
+  }
+}
+
+@media (max-width: 980px) {
+  .start-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.start-screen.dragging .start-drop {
+  border-color: var(--electric);
+  background: var(--bg-input);
+}
+
+.start-side {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.wizard-nav {
+  display: flex;
+  gap: 6px;
+}
+
+.wizard-body {
+  padding: 18px 22px 22px;
+}
+
+.wizard-question {
+  margin: 0 0 6px;
+  font-family: var(--font-heading);
+  font-size: 26px;
+  letter-spacing: 0.02em;
+  color: var(--text-strong);
+}
+
+.wizard-hint {
+  margin: 0 0 10px;
+}
+
+.wizard-answers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.wizard-answer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 14px 16px;
+  text-align: left;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-small);
+  background: var(--bg-input);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 120ms, background 120ms;
+}
+
+.wizard-answer:hover,
+.wizard-answer:focus-visible {
+  border-color: var(--accent);
+  background: rgba(255, 122, 43, 0.1);
+  outline: none;
+}
+
+.wizard-answer-label {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.wizard-answer-hint {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+/* Start's first question (docs/26 A): small group headings, tighter buttons so eleven fit calmly at 1100x700. */
+.wizard-group + .wizard-group {
+  margin-top: 12px;
+}
+
+.wizard-group-heading {
+  margin: 10px 0 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.wizard-group + .wizard-group .wizard-group-heading {
+  margin-top: 0;
+}
+
+.wizard-answers-grouped {
+  margin-top: 0;
+  gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.wizard-answers-grouped .wizard-answer {
+  padding: 7px 11px;
+  gap: 1px;
+}
+
+.wizard-answers-grouped .wizard-answer-label {
+  font-size: 14px;
+}
+
+.wizard-answers-grouped .wizard-answer-hint {
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
+/* The grouped question needs the height: a smaller question line and less padding. */
+.wizard-body.grouped {
+  padding: 12px 18px 16px;
+}
+
+.wizard-body.grouped .wizard-question {
+  font-size: 22px;
+  margin-bottom: 2px;
+}
+
+.wizard-reasons {
+  list-style: none;
+  margin: 10px 0 16px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wizard-reasons li {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.wizard-reasons svg {
+  color: var(--ok);
+  flex: none;
+  margin-top: 2px;
+}
+
+.wizard-save {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wizard-save-label {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.wizard-save-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.wizard-save-name {
+  flex: 1 1 220px;
+  max-width: 360px;
+}
+
+/* "Saved ✓" / "Saved to My Tools ✓" after a preset is saved. */
+.saved-tick {
+  margin: 0;
+  color: var(--ok);
+  font-weight: 600;
+  align-self: center;
+}
+
+/* "Remembers your last settings." under a tool's Preset row. */
+.remember-note {
+  margin: 6px 0 8px;
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+/* The My Tools sidebar item flashes orange after the wizard saves a preset there. */
+.nav-item.flash {
+  animation: nav-flash 1s ease-out;
+}
+
+@keyframes nav-flash {
+  0%, 45% {
+    background: var(--accent);
+    color: var(--accent-text);
+  }
+  100% {
+    background: transparent;
+  }
+}
+
+.wizard-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  margin-top: 18px;
+}
+
+.start-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 18px;
+  text-align: center;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-small);
+}
+
+.start-drop p {
+  margin: 0;
+}
+
+.start-files {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 220px;
+  overflow: auto;
+}
+
+.start-files li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* Start, Files (the owner's walkthrough): a small picture, a readable name, the tracks under it. */
+.start-file-thumb {
+  display: flex;
+  flex: 0 0 64px;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 36px;
+  overflow: hidden;
+  border-radius: var(--radius-small);
+  background: var(--bg-input);
+  color: var(--electric);
+}
+
+.start-file-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.start-file-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.start-file-name {
+  overflow: hidden;
+  color: var(--text-strong);
+  font-size: 14.5px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.start-file-text .muted {
+  font-size: 12px;
+}
+
+/* The heading ("12 files ready") stays on one line in the narrow side column. */
+.start-files-panel .panel-header h2 {
+  white-space: nowrap;
+}
+
+@media (max-width: 1240px) {
+  .start-files-panel .panel-header h2 {
+    font-size: 19px;
+  }
+}
+
+/* A low window (1100x700): Files shows about three rows and Saved presets a short list; both scroll inside, so the side
+   column ends inside the window. */
+@media (max-height: 760px) {
+  .start-files {
+    max-height: 128px;
+  }
+
+  .start-presets {
+    max-height: 168px;
+    overflow: auto;
+  }
+}
+
+/* While files are loaded the box has the electric blue outline. */
+.start-files-panel.loaded {
+  border-color: var(--electric);
+  box-shadow: 0 0 10px var(--electric-dim);
+}
+
+.start-unusable {
+  margin: 10px 0 0;
+  font-size: 13px;
+}
+
+.start-presets {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.start-preset {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-small);
+  background: var(--bg-input);
+  color: var(--text-strong);
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.start-preset:hover {
+  border-color: var(--accent);
+}
+
+/* Start → Saved presets: the preset's My Tools colour, as on its card (edge and name). */
+.start-preset.user-preset {
+  border-left: 4px solid var(--tool-color);
+}
+
+.start-preset.user-preset:hover {
+  border-color: var(--tool-color);
+}
+
+.start-preset.user-preset .start-preset-name {
+  color: var(--tool-color);
+  font-weight: 600;
+}
+
+/* The "Set by the wizard" box on a tool screen. */
+.wizard-note {
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--electric);
+  border-radius: var(--radius-small);
+  background: var(--bg-input);
+  font-size: 13px;
+}
+
+.wizard-note-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.wizard-note-head strong {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--text-strong);
+}
+
+.wizard-note ul {
+  margin: 6px 0;
+  padding-left: 20px;
+}
+
+.wizard-note p {
+  margin: 4px 0 0;
+}
+
+.icon-button {
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  font-size: 18px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+/* ---------- Inspect ---------- */
+
+.inspect-bar {
+  margin-bottom: 16px;
+}
+
+.inspect-bar-body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+}
+
+.inspect-file {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.inspect-file strong {
+  color: var(--text-strong);
+  font-size: 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inspect-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.inspect-progress {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  /* Room above and below for the 48 px Langolier on the 16 px track. */
+  padding: 14px 40px 18px 22px;
+}
+
+/* The deep scan uses the tools' Langolier bar (components/ChompBar.tsx). */
+.inspect-progress .batch-track {
+  flex: 1;
+  top: 0;
+}
+
+.inspect-progress > .muted {
+  flex: 0 0 auto;
+  min-width: 190px;
+}
+
+.inspect-screen.dragging .inspect-bar,
+.inspect-screen.dragging .inspect-empty {
+  outline: 2px dashed var(--electric);
+}
+
+.inspect-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.inspect-empty p {
+  margin: 0;
+  max-width: 560px;
+}
+
+.inspect-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+/* The results scroll inside the window; the heading and file bar stay in place. */
+.inspect-results {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 2px 8px 4px 0;
+}
+
+.inspect-results > * + * {
+  margin-top: 16px;
+}
+
+@media (max-width: 1000px) {
+  .inspect-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.inspect-main,
+.inspect-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.finding-group h3 {
+  margin: 10px 0 6px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.finding-group:first-child h3 {
+  margin-top: 0;
+}
+
+.findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.finding {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.finding svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--text-muted);
+}
+
+.finding > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.finding-warn svg {
+  color: var(--danger, #ff5c5c);
+}
+
+.finding-note svg {
+  color: var(--warn);
+}
+
+.finding-good svg {
+  color: var(--ok);
+}
+
+.finding-detail {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.inspect-caveat {
+  margin: 14px 0 0;
+  font-size: 12px;
+}
+
+.inspect-facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 12px;
+  margin: 0;
+  font-size: 13px;
+}
+
+.inspect-facts dt {
+  color: var(--text-muted);
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inspect-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.suggestion {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* The drawing, with the times in a strip under it. */
+.bitrate-graph {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(100% - 18px);
+}
+
+.bitrate-area {
+  fill: var(--electric);
+  opacity: 0.18;
+}
+
+.bitrate-line {
+  fill: none;
+  stroke: var(--electric);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.bitrate-cut {
+  stroke: var(--text-muted);
+  stroke-width: 1;
+  opacity: 0.25;
+  vector-effect: non-scaling-stroke;
+}
+
+.bitrate-axis {
+  position: absolute;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 16px;
+  text-shadow: 0 0 3px #000;
+  pointer-events: none;
+}
+
+/* A dark background like the time label's, and above the lines, so none runs through it (docs/30 #7). */
+.bitrate-max {
+  top: 0;
+  left: 4px;
+  z-index: 1;
+  padding: 0 5px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.bitrate-start {
+  bottom: 0;
+  left: 5px;
+}
+
+.bitrate-end {
+  right: 0;
+  bottom: 0;
+}
+
+.spectrum {
+  position: relative;
+  border-radius: var(--radius-small);
+  background: var(--bg-input);
+}
+
+/* docs/27 #10: the picture covers the time the sound plays (left and width set inline when it's shorter). */
+.spectrum img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  border-radius: var(--radius-small);
+  pointer-events: none;
+}
+
+.spectrum-label,
+.spectrum-line {
+  position: absolute;
+  left: 6px;
+  font-size: 11px;
+  color: #fff;
+  text-shadow: 0 0 3px #000;
+}
+
+.spectrum-line {
+  left: 0;
+  right: 0;
+  border-top: 1px dashed rgba(255, 255, 255, 0.7);
+  padding-left: 6px;
+}
+
+.inspect-raw .panel-header {
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.inspect-raw .header-actions {
+  margin-left: auto;
+}
+
+/* "Copied" and the button's own words share one place, so the button never changes width (docs/30 #9). */
+.copy-label {
+  display: inline-grid;
+}
+
+.copy-label > * {
+  grid-area: 1 / 1;
+  text-align: center;
+}
+
+.copy-label > .off {
+  visibility: hidden;
+}
+
+.btn-show {
+  min-width: 76px;
+}
+
+/* A small window: no room for the line beside the heading (it is the heading's tooltip too), so the buttons stay on it. */
+@media (max-width: 1240px) {
+  .inspect-raw .panel-header > .muted {
+    display: none;
+  }
+}
+
+.report-text {
+  user-select: text;
+  max-height: 520px;
+  overflow: auto;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  white-space: pre-wrap;
+}
+
+/* ---------- Milestone 7: first-run setup, About ---------- */
+
+.setup-screen {
+  max-width: 920px;
+  overflow-y: auto;
+}
+
+.setup-hero {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex: none;
+}
+
+.setup-mascot {
+  width: 128px;
+  height: 128px;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
+}
+
+.setup-hero h1 {
+  margin: 0 0 8px;
+  font-family: var(--font-heading);
+  font-size: 40px;
+  letter-spacing: 1px;
+  color: var(--text-strong);
+}
+
+.setup-lead {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  max-width: 640px;
+}
+
+.setup-panel {
+  flex: none;
+}
+
+.setup-steps {
+  margin: 0;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.setup-steps li {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  justify-content: space-between;
+}
+
+.setup-steps li::marker {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.setup-step-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  line-height: 1.45;
+  max-width: 520px;
+}
+
+.setup-steps .btn {
+  flex: none;
+}
+
+.setup-alt {
+  margin: 18px 0 0;
+}
+
+.setup-checked {
+  margin-top: 12px;
+  color: var(--text-muted);
+}
+
+.missing-encoders {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--warn);
+  border-radius: var(--radius-small);
+}
+
+.missing-encoders ul {
+  margin: 6px 0;
+  padding-left: 20px;
+  line-height: 1.5;
+}
+
+.missing-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--warn);
+  font-weight: 600;
+}
+
+.about-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 2px 8px 4px 0;
+  max-width: 980px;
+}
+
+.about-scroll > .panel {
+  flex: none;
+}
+
+.about-hero {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  padding: 20px 24px;
+}
+
+.about-mascot {
+  width: 140px;
+  height: 140px;
+  flex: none;
+}
+
+.about-name {
+  margin: 0 0 4px;
+  font-family: var(--font-heading);
+  font-size: 28px;
+  color: var(--text-strong);
+}
+
+.about-hero p {
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+
+/* About (top card) → "Support on Ko-fi": the outline heart fills red on hover, keyboard focus and press
+   (the button itself keeps the normal outline-button hover). Colour: --support-heart in theme.css. */
+.support-button svg {
+  transition: fill var(--motion), stroke var(--motion);
+}
+
+.support-button:hover svg,
+.support-button:focus-visible svg,
+.support-button:active svg {
+  fill: var(--support-heart);
+  stroke: var(--support-heart);
+}
+
+.about-text p {
+  margin: 0 0 12px;
+  line-height: 1.55;
+}
+
+.about-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.about-license {
+  margin: 12px 0 0;
+  max-height: 360px;
+  overflow: auto;
+  padding: 12px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  white-space: pre-wrap;
+}
+
+.setup-steps {
+  padding-left: 0;
+  list-style: none;
+}
+
+.setup-step-text {
+  flex: 1;
+  max-width: none;
+}
+
+.setup-num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+/* ---------- Scroll areas inside bracketed panels (polish list 2026-11-22) ----------
+   The corner brackets are drawn on the panel itself, so a scroll area reaching the panel's
+   edge drew its scrollbar over them. Scroll areas now stop just above the bottom brackets
+   (they start below the panel header, clear of the top ones). */
+
+.bracketed .file-list,
+.bracketed .settings-body,
+.bracketed .report-text,
+.bracketed .start-files {
+  margin-bottom: calc(var(--bracket-size) + var(--bracket-width));
+}
+
+/* ---------- My Tools ---------- */
+
+.custom-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  vertical-align: middle;
+}
+
+/* "Make a stencil" under a tool's tagline (docs/25 step 1): secondary, so the tool's own Start stays the main button. */
+.tool-secondary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  margin-top: -6px;
+}
+.tool-secondary-hint {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.tool-toolbar {
+  display: flex;
+  gap: 8px;
+  flex: none;
+  flex-wrap: wrap;
+  margin-bottom: -6px;
+}
+
+.tool-toolbar .btn:first-child {
+  margin-right: auto;
+}
+
+.btn.danger {
+  color: var(--error);
+}
+
+.mytools-screen {
+  min-height: 0;
+}
+
+.mytools-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 2px 8px 4px 0;
+}
+
+.mytools-scroll > .panel {
+  flex: none;
+}
+
+/* Command Builder: "Make a new tool" first, then "My tools" (the saved list), since docs/34. */
+.mytools-list-title {
+  margin: 0 0 -6px;
+  font-family: var(--font-heading);
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.mytools-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Update "<name>" / Save as new, under the Preset dropdown when my preset was changed. */
+.preset-edit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.preset-edit-actions .btn {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mytools-hint {
+  margin: -6px 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.mytools-empty ul {
+  line-height: 1.6;
+  padding-left: 20px;
+}
+
+.mytools-empty h2 {
+  margin-top: 0;
+  font-family: var(--font-heading);
+}
+
+.tool-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.tool-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px 14px 20px;
+  border: 1px solid var(--border-strong);
+  border-left: 5px solid var(--tool-color, var(--accent));
+  border-radius: var(--radius-small);
+  background: var(--bg-panel);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.tool-card:hover {
+  border-color: var(--tool-color, var(--accent));
+}
+
+/* The title takes the card's colour (custom tools and presets alike). */
+.tool-card-name {
+  color: var(--tool-color, var(--text-strong));
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.tool-card-desc {
+  color: var(--text);
+  font-size: 13.5px;
+}
+
+.tool-card-meta {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+/* A saved preset's card: the card opens the tool, "Edit…" sits in its top-right corner. */
+.tool-card-wrap {
+  position: relative;
+  display: flex;
+}
+
+.tool-card-wrap > .tool-card {
+  flex: 1;
+  padding-right: 80px;
+}
+
+.tool-card:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.tool-card-edit {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 4px 10px;
+  font-size: 13px;
+}
+
+.preset-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--electric);
+  border-radius: 999px;
+  color: var(--electric);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  vertical-align: middle;
+}
+
+.modal-actions .spacer {
+  flex: 1;
+}
+
+.color-orange { --tool-color: var(--tool-orange); }
+.color-blue { --tool-color: var(--tool-blue); }
+.color-green { --tool-color: var(--tool-green); }
+.color-purple { --tool-color: var(--tool-purple); }
+.color-pink { --tool-color: var(--tool-pink); }
+.color-yellow { --tool-color: var(--tool-yellow); }
+.color-silver { --tool-color: var(--tool-silver); }
+
+.tool-editor {
+  max-width: 980px;
+}
+
+.editor-grid {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 14px 18px;
+  align-items: start;
+}
+
+.editor-label {
+  padding-top: 9px;
+  color: var(--text-strong);
+  font-weight: 600;
+}
+
+.command-input {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  resize: vertical;
+}
+
+textarea.input {
+  resize: vertical;
+  line-height: 1.45;
+}
+
+.ext-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.ext-input {
+  width: 90px;
+  flex: none;
+}
+
+.color-swatches {
+  display: flex;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.swatch {
+  width: 28px;
+  height: 28px;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: var(--tool-color);
+  cursor: pointer;
+}
+
+.swatch.on {
+  border-color: var(--text-strong);
+  box-shadow: 0 0 0 2px var(--bg-panel) inset;
+}
+
+.command-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 10px;
+  padding: 10px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-small);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+
+.chip-plain {
+  color: var(--text);
+}
+
+.chip {
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.chip-input {
+  background: var(--electric-dim);
+  color: var(--text-strong);
+  border: 1px solid var(--electric);
+}
+
+.chip-output {
+  background: var(--accent-glow);
+  color: var(--text-strong);
+  border: 1px solid var(--accent);
+}
+
+.change-list {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.change-list svg {
+  color: var(--ok);
+  vertical-align: -2px;
+}
+
+.warn-text {
+  margin: 6px 0 0;
+  color: var(--warn);
+  font-size: 13px;
+}
+
+.editor-error {
+  margin: 0 18px 12px;
+}
+
+.test-result {
+  margin: 0 18px 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-small);
+}
+
+.test-result.ok {
+  border-color: var(--ok);
+}
+
+.test-result.bad {
+  border-color: var(--error);
+}
+
+.test-result p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+}
+
+.file-row .failure-box {
+  grid-column: 2 / 5;
+  margin: 0;
+}
+
+.failure-box {
+  margin: 8px 12px 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--error);
+  border-radius: var(--radius-small);
+}
+
+.failure-reason {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  color: var(--text-strong);
+}
+
+.failure-reason svg {
+  color: var(--error);
+  flex: none;
+}
+
+.failure-tail {
+  margin: 0 0 8px;
+  padding: 8px;
+  max-height: 140px;
+  overflow: auto;
+  background: var(--bg-input);
+  border-radius: var(--radius-small);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  white-space: pre-wrap;
+}
+
+.failure-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.panel-actions .spacer {
+  flex: 1;
+}
+
+.modal-body {
+  padding: 0 20px 16px;
+  line-height: 1.5;
+}
+
+.modal-body .modal-actions {
+  padding: 8px 0 0;
+}
+
+.confirm-command {
+  max-height: 200px;
+  overflow: auto;
+  padding: 10px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-small);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.bat-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 360px;
+  overflow: auto;
+}
+
+.bat-line {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-small);
+  background: var(--bg-input);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.bat-line:hover {
+  border-color: var(--accent);
+}
+
+.bat-line code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  word-break: break-all;
+}
+
+/* ---------- Command rows (My Tools editor, stage 5b) ---------- */
+
+.cmd-rows-wrap {
+  margin-top: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-input);
+}
+
+.cmd-rows-head {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-heading);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-strong);
+}
+
+.cmd-rows-head .muted {
+  font-family: var(--font-body);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 12.5px;
+}
+
+/* Long commands scroll here; the command box above stays where it is. */
+.cmd-rows {
+  max-height: 46vh;
+  overflow-y: auto;
+}
+
+.cmd-row {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) minmax(180px, 300px);
+  gap: 6px 16px;
+  align-items: start;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  border-left: 3px solid transparent;
+}
+
+.cmd-row:last-child {
+  border-bottom: none;
+}
+
+.cmd-row.changed {
+  border-left-color: var(--accent);
+  background: var(--accent-glow);
+}
+
+.cmd-row.raw {
+  border-left-color: var(--warn);
+}
+
+.cmd-row-title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: baseline;
+  color: var(--text-strong);
+  font-weight: 600;
+}
+
+.cmd-row-raw {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--electric);
+}
+
+.cmd-row-changed {
+  padding: 0 7px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.cmd-row-explain {
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+.cmd-row .warn-text,
+.cmd-row .option-note {
+  margin-top: 4px;
+}
+
+.cmd-row-control {
+  display: flex;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.cmd-row-control .select,
+.cmd-row-control .input {
+  width: 100%;
+}
+
+.cmd-text-value {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  width: 100%;
+}
+
+.input-small {
+  padding: 5px 8px;
+  font-size: 13px;
+  font-family: var(--font-mono);
+}
+
+.cmd-hint {
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+
+.cmd-output {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  justify-content: flex-end;
+}
+
+.cmd-output .select {
+  width: auto;
+  min-width: 90px;
+}
+
+.cmd-locked {
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.cmd-raw-text {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--warn);
+  word-break: break-all;
+}
+
+.cmd-switch {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.cmd-rows-removed {
+  margin: 0;
+  padding: 8px 12px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+.cmd-rows-removed code {
+  margin-left: 6px;
+  font-family: var(--font-mono);
+  color: var(--accent);
+  text-decoration: line-through;
+}
+
+.card-change-summary {
+  color: var(--accent);
+}
+
+.needs-custom {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--warn);
+  border-radius: var(--radius-small);
+  background: var(--bg-panel-raised);
+}
+
+.card-changes {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* "+3 advanced changes" under a tool's Preset row */
+.advanced-changes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: center;
+  margin: 4px 0 10px;
+  padding: 8px 10px;
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-small);
+  background: var(--bg-panel-raised);
+  font-size: 13px;
+}
+
+.advanced-changes-count {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* The list of changes gets its own line under the count and the Clear button. */
+.advanced-changes-list {
+  order: 3;
+  flex-basis: 100%;
+  min-width: 0;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.advanced-changes .btn {
+  margin-left: auto;
+}
+
+/* The command box stays in view while the rows below it are scrolled (stage 5b). */
+.command-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  box-shadow: 0 6px 10px -6px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- Command rows: off rows and "+ Add option" (stage 5c) ---------- */
+
+.cmd-row.off {
+  opacity: 0.55;
+  background: transparent;
+}
+
+.cmd-struck {
+  text-decoration: line-through;
+  text-decoration-color: var(--error);
+}
+
+.cmd-row-off {
+  padding: 0 7px;
+  border: 1px solid var(--text-muted);
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cmd-switch.off {
+  color: var(--text-muted);
+}
+
+.cmd-off-value {
+  margin-right: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.cmd-add {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 6px 8px;
+  border-top: 1px solid var(--border);
+}
+
+.cmd-add .option-note {
+  margin: 0;
+}
+
+.cmd-add-picker {
+  width: 100%;
+}
+
+.cmd-add-top {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.cmd-add-top .input {
+  flex: 1;
+}
+
+.cmd-add-list {
+  max-height: 260px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  background: var(--bg-panel);
+}
+
+.cmd-add-group {
+  position: sticky;
+  top: 0;
+  padding: 5px 10px;
+  background: var(--bg-panel-raised);
+  color: var(--text-strong);
+  font-family: var(--font-heading);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cmd-add-item {
+  display: block;
+  width: 100%;
+  padding: 6px 10px;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.cmd-add-item:hover,
+.cmd-add-item:focus-visible {
+  outline: none;
+  background: var(--accent-glow);
+}
+
+.cmd-add-item.dim {
+  opacity: 0.6;
+}
+
+.cmd-add-name {
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.cmd-add-explain {
+  display: block;
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+/* ---------- Stage 5d: on/off box, test result, resizable boxes ---------- */
+
+/* The box at the front of every option row: click to take it out (red ✕), again to put it back. */
+.cmd-onoff {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  padding: 0;
+  border: 1.5px solid var(--electric-dim);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--error);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 15px;
+  cursor: pointer;
+}
+
+.cmd-onoff:hover:not(:disabled) {
+  border-color: var(--error);
+}
+
+.cmd-onoff.off {
+  border-color: var(--error);
+  background: rgba(255, 90, 95, 0.12);
+}
+
+.cmd-onoff-space {
+  width: 18px;
+}
+
+.cmd-row.off .cmd-onoff {
+  opacity: 1;
+}
+
+/* Dropdown with the orange "Recommended" label (in the list, and beside the chosen value). */
+.cmd-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.select option.option-recommended {
+  color: var(--accent);
+}
+.tag-recommended {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  padding: 1px 5px;
+  white-space: nowrap;
+}
+.cmd-on {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.cmd-add-all {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+.command-test {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.command-test-ok {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--ok);
+}
+
+.command-test-bad {
+  flex-basis: 100%;
+}
+
+/* A text box resized by dragging its whole bottom edge. */
+.resizable-box {
+  position: relative;
+}
+
+.resizable-box textarea {
+  display: block;
+  resize: none;
+}
+
+.resize-edge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 9px;
+  cursor: ns-resize;
+}
+
+.resize-edge:hover {
+  background: linear-gradient(to bottom, transparent 3px, var(--electric-dim) 3px, var(--electric-dim) 6px, transparent 6px);
+}
+
+/* ---------- Sidebar groups (TOOLS / LIBRARY) ----------
+   Owner, 2026-11-25 (variant c, final): no line above;
+   under each heading a short accent that IS a card corner-bracket arm (the same --bracket-size ×
+   --bracket-width, always --electric), starting at the icon column (28 px = the item's 24 px padding
+   + 4 px edge). Lines are structure, colour is state: the heading text of the area the current page
+   belongs to is blue (`.current`), the other grey; on Settings/About both grey. Weight 800 (Windows
+   draws Segoe UI Black), size unchanged. `text-box` trims the font's own space above the capitals,
+   so the 7 px below them is exact. */
+
+.sidebar {
+  overflow-y: auto;
+}
+
+.nav-group {
+  margin: 0 20px 6px 28px;
+  /* capitals 8 + space 7 + accent: whole pixels, so the accent stays sharp. */
+  height: calc(15px + var(--bracket-width));
+  padding: 0 0 calc(7px + var(--bracket-width));
+  background: linear-gradient(var(--electric), var(--electric)) left bottom / var(--bracket-size) var(--bracket-width) no-repeat;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-box: trim-both cap alphabetic;
+  color: var(--text-muted);
+}
+
+.nav-group.current {
+  color: var(--electric);
+}
+
+/* A heading after the first (LIBRARY) starts a new group: 28 px above it (owner, 2026-11-25: was 14,
+   +14), so it doesn't read as one more item under My Tools. TOOLS, the first, has no item before it. */
+.nav-item + .nav-group {
+  margin-top: 28px;
+}
+
+.status-pill.online.fallback .status-dot {
+  background: var(--warn);
+  box-shadow: 0 0 8px var(--warn);
+}
+
+/* Library pages: the darker page colour from the Library tint block in theme.css. */
+.app.area-library .main {
+  background: var(--page-bg, transparent);
+}
+
+/* ---------- Media Organizer, was Name for Kodi (docs/mockups/kodi_v2.html) ---------- */
+
+.kodi-screen {
+  gap: 14px;
+  font-size: 14px;
+}
+
+.kodi-screen.drag-over {
+  outline: 2px dashed var(--accent);
+  outline-offset: -2px;
+  border-radius: var(--radius);
+}
+
+
+/* Media Organizer's subtitle, under the title (the steps use the right of the title row). */
+.kodi-tagline {
+  margin-top: -8px;
+}
+
+.kodi-chip {
+  padding: 3px 9px;
+  border: 1px solid var(--kodi-chip-line);
+  border-radius: 20px;
+  font-size: 11.5px;
+  color: var(--kodi-mono);
+  white-space: nowrap;
+}
+
+.kodi-steps {
+  display: flex;
+  align-items: center;
+  margin: 0 0 0 auto;
+  padding: 0;
+  list-style: none;
+  font-size: 12.5px;
+  color: var(--kodi-label);
+  white-space: nowrap;
+}
+
+.kodi-steps li {
+  display: flex;
+  align-items: center;
+}
+
+.kodi-steps i {
+  display: inline-block;
+  width: 26px;
+  height: 1px;
+  margin: 0 6px;
+  background: var(--card-border-strong, var(--border-strong));
+}
+
+.kodi-steps span,
+.kodi-steps button {
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+}
+
+.kodi-steps button {
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.kodi-steps button:hover {
+  text-decoration: underline;
+}
+
+.kodi-steps .done {
+  color: var(--kodi-ok);
+}
+
+.kodi-steps .cur {
+  color: var(--kodi-accent-soft);
+  font-weight: 700;
+}
+
+.kodi-card {
+  background: var(--card-bg, var(--bg-panel));
+  border: 1px solid var(--card-border, var(--border));
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.kodi-label {
+  margin-bottom: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--kodi-label);
+}
+
+.kodi-hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--kodi-hint);
+}
+
+.kodi-hint a,
+.kodi-cred a {
+  color: var(--kodi-mono);
+}
+
+.kodi-mono {
+  font-family: Consolas, var(--font-mono);
+  font-size: 12.5px;
+  color: var(--kodi-mono);
+  user-select: text;
+}
+
+.kodi-btn {
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.kodi-row2 {
+  display: flex;
+  gap: 14px;
+  flex: none;
+}
+
+.kodi-show {
+  flex: 1.1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.kodi-show-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.kodi-poster {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 78px;
+  overflow: hidden;
+  border: 1px solid var(--card-border-strong, var(--border-strong));
+  border-radius: 6px;
+  background: linear-gradient(160deg, #2b3b52, #1a2330);
+  font-size: 10px;
+  color: var(--kodi-arrow);
+}
+
+.kodi-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.kodi-sname {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+
+.kodi-meta {
+  font-size: 12.5px;
+  color: var(--kodi-meta);
+}
+
+.kodi-picked {
+  margin-left: 8px;
+  padding: 1px 8px;
+  border: 1px solid var(--kodi-ok-line);
+  border-radius: 10px;
+  font-size: 11px;
+  color: var(--kodi-ok);
+  white-space: nowrap;
+  vertical-align: 1px;
+}
+
+.kodi-source {
+  margin-left: 8px;
+  padding: 1px 7px;
+  border: 1px solid var(--kodi-chip-line);
+  border-radius: 10px;
+  font-size: 10.5px;
+  color: var(--kodi-mono);
+  vertical-align: 1px;
+}
+
+.kodi-dest {
+  flex: 1.4;
+  min-width: 0;
+}
+
+.kodi-seg {
+  display: flex;
+  margin-bottom: 8px;
+  overflow: hidden;
+  border: 1px solid var(--card-border-strong, var(--border-strong));
+  border-radius: 7px;
+}
+
+.kodi-seg button {
+  flex: 1;
+  padding: 7px 4px;
+  border: 0;
+  border-right: 1px solid var(--card-border-strong, var(--border-strong));
+  background: transparent;
+  font-size: 12.5px;
+  color: var(--kodi-meta);
+  cursor: pointer;
+}
+
+.kodi-seg button:last-child {
+  border-right: 0;
+}
+
+.kodi-seg button:hover:not(:disabled):not(.on) {
+  background: var(--card-raised, var(--bg-panel-raised));
+}
+
+.kodi-seg button.on {
+  background: var(--kodi-accent-tint);
+  color: var(--kodi-accent-soft);
+  font-weight: 600;
+}
+
+.kodi-where {
+  margin-top: 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kodi-opts {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--text);
+}
+
+.kodi-naming {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.kodi-naming select,
+.kodi-choose {
+  min-width: 0;
+  max-width: 100%;
+  padding: 4px 8px;
+  border: 1px solid var(--card-border-strong, var(--border-strong));
+  border-radius: 6px;
+  background: var(--page-bg, var(--bg-input));
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--text);
+}
+
+.kodi-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.kodi-screen input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.kodi-screen input[type="checkbox"]:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.kodi-custom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.kodi-custom input,
+.kodi-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--card-border-strong, var(--border-strong));
+  border-radius: 6px;
+  background: var(--page-bg, var(--bg-input));
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--text);
+  user-select: text;
+}
+
+.kodi-custom .kodi-hint {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The notice strip: always there, so the table never jumps. */
+.kodi-notice {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  /* Fixed height (room for two lines): answering the question never moves the table. */
+  height: 54px;
+  padding: 6px 14px;
+  border: 1px solid var(--kodi-accent-line);
+  border-radius: 9px;
+  background: var(--kodi-warn-tint);
+  font-size: 13px;
+}
+
+.kodi-notice .ic {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--kodi-accent-soft);
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--kodi-accent-soft);
+}
+
+.kodi-notice .q {
+  flex: 1;
+  min-width: 0;
+}
+
+.kodi-notice b {
+  color: var(--kodi-accent-soft);
+}
+
+.kodi-notice.okay {
+  border-color: var(--kodi-ok-line);
+  background: var(--kodi-ok-tint);
+  color: var(--kodi-meta);
+}
+
+.kodi-notice.okay .ic {
+  border-color: var(--kodi-ok);
+  color: var(--kodi-ok);
+}
+
+/* After "Rename again": the job's files as they are now; orange when something changed since. */
+.kodi-again {
+  flex: none;
+  padding: 6px 14px;
+  border: 1px solid var(--kodi-chip-line);
+  border-radius: 9px;
+  font-size: 13px;
+  color: var(--kodi-meta);
+}
+
+.kodi-again.warn {
+  border-color: var(--kodi-accent-line);
+  background: var(--kodi-warn-tint);
+}
+
+.kodi-again.warn .kodi-again-head {
+  color: var(--kodi-warn);
+}
+
+.kodi-again ul {
+  /* A long list scrolls inside the strip, so the table keeps its room. */
+  max-height: 66px;
+  overflow-y: auto;
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+
+/* The table fills the space; only its body scrolls (the header stays put). */
+.kodi-tbl {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.kodi-th,
+.kodi-tr {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1.25fr) 22px minmax(0, 1.35fr) 180px;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 14px;
+}
+
+.kodi-th {
+  flex: none;
+  border-bottom: 1px solid var(--card-border, var(--border));
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--kodi-label);
+  scrollbar-gutter: stable;
+  overflow: hidden;
+}
+
+.kodi-tbody {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+.kodi-tr {
+  min-height: 50px;
+  border-bottom: 1px solid var(--kodi-row-line);
+  font-size: 12.5px;
+}
+
+.kodi-tr.u {
+  background: var(--kodi-warn-tint);
+}
+
+.kodi-tr.m {
+  opacity: 0.75;
+}
+
+.kodi-old {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--kodi-old);
+}
+
+.kodi-arr {
+  color: var(--kodi-arrow);
+}
+
+.kodi-new {
+  min-width: 0;
+}
+
+.kodi-new-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.kodi-new-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--kodi-new);
+}
+
+.kodi-new small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+}
+
+.kodi-new .tone-accent,
+.kodi-new .tone-warn {
+  color: var(--kodi-accent-soft);
+}
+
+.kodi-new .tone-muted {
+  color: var(--kodi-hint);
+}
+
+.kodi-new .tone-bad {
+  color: var(--kodi-bad);
+}
+
+.kodi-movie {
+  color: var(--kodi-old);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kodi-choose {
+  flex: none;
+  max-width: 260px;
+  padding: 2px 6px;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.kodi-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.kodi-st {
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.kodi-st.ok {
+  background: var(--kodi-ok-bg);
+  color: var(--kodi-ok);
+}
+
+.kodi-st.warn {
+  background: var(--kodi-warn-bg);
+  color: var(--kodi-warn);
+}
+
+.kodi-st.mut {
+  background: var(--kodi-mut-bg);
+  color: var(--kodi-old);
+}
+
+.kodi-st.bad {
+  background: var(--kodi-bad-bg);
+  color: var(--kodi-bad);
+}
+
+.kodi-play,
+.kodi-copy {
+  padding: 1px 6px;
+  border: 1px solid var(--kodi-chip-line);
+  border-radius: 4px;
+  background: transparent;
+  font: inherit;
+  font-size: 11px;
+  color: var(--kodi-mono);
+}
+
+.kodi-play {
+  cursor: pointer;
+}
+
+.kodi-play:hover {
+  border-color: var(--electric);
+}
+
+.kodi-empty {
+  padding: 18px 14px;
+  color: var(--kodi-hint);
+}
+
+.kodi-foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+}
+
+.kodi-foot-plain {
+  margin-top: auto;
+}
+
+.kodi-sum {
+  color: var(--kodi-meta);
+  min-width: 0;
+}
+
+.kodi-sum b {
+  color: var(--text-strong);
+}
+
+.kodi-space.bad {
+  color: var(--error);
+  font-weight: 600;
+}
+
+.kodi-cred {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--kodi-label);
+  white-space: nowrap;
+}
+
+/* TMDB's logo stays smaller than the app's own (TMDB terms). */
+.tmdb-logo {
+  height: 10px;
+  width: auto;
+}
+
+.about-credit {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.about-credit .tmdb-logo {
+  height: 14px;
+}
+
+.kodi-progress {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+}
+
+.kodi-progress .kodi-sum {
+  flex: none;
+  max-width: 45%;
+}
+
+.kodi-track {
+  flex: 1;
+  height: 10px;
+}
+
+.kodi-track .langolier {
+  width: 38px;
+  height: 38px;
+}
+
+/* Files step */
+.kodi-files {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+}
+
+.kodi-drop {
+  flex: 1;
+  gap: 10px;
+  text-align: center;
+}
+
+.kodi-drop-title {
+  font-size: 18px;
+  color: var(--text-strong);
+}
+
+.kodi-drop-buttons {
+  display: flex;
+  gap: 12px;
+  margin: 6px 0;
+}
+
+.kodi-found {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--kodi-meta);
+}
+
+.kodi-found b {
+  color: var(--text-strong);
+}
+
+/* Show step */
+.kodi-picker {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+
+.kodi-search {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.kodi-search input {
+  max-width: 420px;
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+
+.kodi-matches {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kodi-match {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--card-border, var(--border));
+  border-radius: 8px;
+}
+
+.kodi-match.best {
+  border-color: var(--kodi-accent-line);
+}
+
+.kodi-match.chosen {
+  background: var(--kodi-ok-tint);
+  border-color: var(--kodi-ok-line);
+}
+
+.kodi-match-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.kodi-overview {
+  margin-top: 4px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  font-size: 12px;
+  color: var(--kodi-hint);
+}
+
+.kodi-groups {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.kodi-groups .kodi-label {
+  margin: 0 6px 0 0;
+}
+
+.kodi-group {
+  padding: 4px 10px;
+  border: 1px solid var(--card-border-strong, var(--border-strong));
+  border-radius: 14px;
+  background: transparent;
+  font-size: 12.5px;
+  color: var(--kodi-meta);
+  cursor: pointer;
+}
+
+.kodi-group {
+  text-align: left;
+}
+
+.kodi-group-src {
+  display: block;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  opacity: 0.75;
+}
+
+.kodi-group.on {
+  border-color: var(--kodi-accent-line);
+  background: var(--kodi-accent-tint);
+  color: var(--kodi-accent-soft);
+}
+
+/* Done step */
+.kodi-done {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kodi-done p {
+  margin: 0;
+}
+
+.kodi-done-title {
+  margin: 0 0 4px;
+  font-family: var(--font-heading);
+  font-size: 26px;
+  color: var(--text-strong);
+}
+
+.kodi-done-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.kodi-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+  color: var(--kodi-meta);
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.kodi-undo p {
+  margin: 0;
+}
+
+.kodi-undo {
+  padding: 8px 12px;
+  border: 1px solid var(--kodi-ok-line);
+  border-radius: 8px;
+  background: var(--kodi-ok-tint);
+}
+
+/* Rename history dialog */
+.kodi-history {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 50vh;
+  overflow-y: auto;
+  margin: 10px 0;
+}
+
+.kodi-job {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.kodi-job-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.kodi-job-label {
+  flex: 1;
+}
+
+.kodi-confirm {
+  flex: 1;
+  font-size: 13px;
+  color: var(--warn);
+}
+
+/* Settings: TMDB key */
+.tmdb-key-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.tmdb-key-input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bg-input);
+  font-family: var(--font-mono);
+  color: var(--text);
+  user-select: text;
+}
+
+/* ---------- Name for Kodi polish (2026-11-24) ---------- */
+
+.kodi-dest {
+  position: relative;
+}
+
+/* "Add Kodi IDs": a quiet blue hint (never orange). */
+.kodi-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--kodi-mono);
+  white-space: nowrap;
+  cursor: help;
+}
+
+.kodi-info-mark {
+  font-size: 13px;
+}
+
+.kodi-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  color: var(--kodi-mono);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.kodi-naming select {
+  max-width: 340px;
+}
+
+/* "Write your own": a small panel floating under the destination card. */
+.kodi-custom-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  padding: 12px 14px;
+  border: 1px solid var(--kodi-chip-line);
+  border-radius: 10px;
+  background: var(--card-bg, var(--bg-panel));
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+}
+
+.kodi-custom-panel .kodi-custom {
+  margin-top: 0;
+}
+
+.kodi-tokens {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 10px;
+  margin: 10px 0;
+}
+
+.kodi-token {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 3px 6px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  color: var(--kodi-meta);
+  text-align: left;
+  cursor: pointer;
+}
+
+.kodi-token:hover {
+  border-color: var(--kodi-chip-line);
+  background: var(--card-raised, var(--bg-panel-raised));
+}
+
+.kodi-token code {
+  flex: none;
+  min-width: 84px;
+  font-family: Consolas, var(--font-mono);
+  color: var(--kodi-mono);
+}
+
+.kodi-example {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--card-border, var(--border));
+  font-size: 12.5px;
+  overflow: hidden;
+}
+
+.kodi-example .kodi-label {
+  flex: none;
+  margin: 0;
+}
+
+.kodi-example .kodi-mono {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kodi-example.bad {
+  color: var(--kodi-warn);
+}
+
+
+/* Naming gets its own line; Kodi IDs and its hint go on the next. */
+.kodi-opts {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+
+.kodi-opts .kodi-naming {
+  flex: 1 1 100%;
+}
+
+.kodi-example {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3px;
+}
+
+.kodi-example .kodi-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Settings: cards keep a readable width on wide windows, left-aligned. */
+.settings-stack > .panel,
+.settings-stack > .narrow-panel {
+  width: 100%;
+  max-width: 800px;
+  flex: none;
+}
+
+/* Count line above the Rename button (owner, 2026-11-24): always shown; orange and clickable
+   ("Show them") when any file is left out of the job. */
+.kodi-count {
+  flex: none;
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  font-size: 13px;
+}
+
+.kodi-count .ic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-right: 6px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.kodi-count-ok {
+  color: var(--kodi-ok);
+}
+
+.kodi-count-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 5px 12px;
+  border: 1px solid var(--kodi-accent-line);
+  border-radius: 8px;
+  background: var(--kodi-warn-tint);
+  color: var(--kodi-warn);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.kodi-count-btn:hover {
+  border-color: var(--accent);
+}
+
+.kodi-count-act {
+  margin-left: 12px;
+  color: var(--kodi-accent-soft);
+  font-weight: 400;
+  text-decoration: underline;
+}
+
+/* Done step: the files that were not moved, with the reason. */
+.kodi-notmoved {
+  padding: 10px 14px;
+  border: 1px solid var(--kodi-accent-line);
+  border-radius: 9px;
+  background: var(--kodi-warn-tint);
+  font-size: 13px;
+}
+
+.kodi-notmoved-head {
+  margin-bottom: 6px;
+  color: var(--kodi-meta);
+}
+
+.kodi-notmoved-head b {
+  color: var(--kodi-warn);
+}
+
+.kodi-notmoved .kodi-list {
+  max-height: 220px;
+}
+
+/* Progress line with Cancel while a lookup runs (owner, 2026-11-24). */
+.kodi-busy {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: var(--kodi-meta);
+  font-size: 13px;
+}
+
+.kodi-busy-mascot {
+  width: 26px;
+  height: auto;
+  flex: none;
+}
+
+.kodi-busy-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kodi-notice .kodi-busy {
+  flex: 1;
+}
+
+/* Show cards: first-air year and episode count; amber lines when a show doesn't fit the files. */
+.kodi-facts {
+  color: var(--text-strong);
+  font-weight: 600;
+  margin-right: 2px;
+}
+
+.kodi-fit {
+  margin-top: 3px;
+  color: var(--kodi-warn);
+  font-size: 12px;
+}
+
+.kodi-busy-mascot {
+  animation: kodi-chomp 0.5s ease-in-out infinite;
+}
+
+@keyframes kodi-chomp {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(-7deg) scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kodi-busy-mascot {
+    animation: none;
+  }
+}
+
+/* An order strip with nothing to say keeps its place (the table doesn't move) but shows nothing. */
+.kodi-notice.silent {
+  visibility: hidden;
+}
+
+/* DVD order strip: key facts on one line, the explanation behind the ⓘ (owner, sixth round). */
+.kodi-dvd-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--kodi-meta);
+}
+
+.kodi-dvd-line b {
+  color: var(--text-strong);
+}
+
+.kodi-dot {
+  color: var(--kodi-label);
+}
+
+/* Styled tooltip for an ⓘ: hover or keyboard focus; floats over the page (no layout change). */
+.kodi-tip {
+  position: relative;
+  font-size: 13px;
+  outline: none;
+}
+
+.kodi-tip:focus-visible {
+  text-decoration: underline;
+}
+
+.kodi-tip-pop {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 50;
+  width: 360px;
+  padding: 10px 12px;
+  border: 1px solid var(--kodi-chip-line);
+  border-radius: 8px;
+  background: var(--kodi-tip-bg);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+  color: var(--kodi-meta);
+  font-size: 12.5px;
+  line-height: 1.45;
+  white-space: normal;
+  cursor: default;
+}
+
+.kodi-tip-pop b {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text-strong);
+}
+
+.kodi-tip:hover .kodi-tip-pop,
+.kodi-tip:focus .kodi-tip-pop,
+.kodi-tip:focus-within .kodi-tip-pop {
+  display: block;
+}
+
+/* Done screen, DVD order: a light reminder, collapsed by default. */
+.kodi-reminder {
+  padding: 10px 14px;
+  border: 1px solid var(--kodi-chip-line);
+  border-radius: 9px;
+  color: var(--kodi-meta);
+}
+
+.kodi-reminder-head {
+  margin-bottom: 2px;
+  color: var(--text-strong);
+  font-weight: 600;
+}
+
+.kodi-reminder-toggle {
+  font-size: inherit;
+  margin-left: 6px;
+}
+
+.kodi-reminder-body {
+  margin-top: 8px;
+}
+
+.kodi-reminder-body ol {
+  margin: 6px 0;
+  padding-left: 20px;
+}
+
+.kodi-reminder-dismiss {
+  margin-top: 8px;
+}
+
+/* Movies (left alone): own section, visible whichever show is open (docs/12 F2). */
+.kodi-movies ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  max-height: 160px;
+  overflow-y: auto;
+}
+.kodi-movies li {
+  font-size: 13px;
+  padding: 1px 0;
+}
+
+/* ---------- Clip Cutter (docs/17, R1) ----------
+   List on the left, player + timeline on the right, mode / output / Process along the bottom.
+   Colours from theme.css only: IN/OUT electric blue, ACTION red (--error), kept part orange tint. */
+.clips-screen {
+  gap: 12px;
+}
+
+.clips-body {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 14px;
+  flex: 1;
+  min-height: 0;
+}
+
+.clips-list {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 12px 10px 10px;
+}
+
+.clips-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px 6px;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  color: var(--text-strong);
+}
+
+.clips-folder {
+  padding: 0 4px 6px;
+  font-size: 12.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.clips-counts {
+  flex-wrap: wrap;
+  display: flex;
+  gap: 0 5px;
+  padding: 0 4px 8px;
+  font-size: 12.5px;
+  border-bottom: 1px solid var(--border);
+}
+
+.clips-rows {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-top: 6px;
+}
+
+.clips-empty {
+  padding: 10px 4px;
+  font-size: 14px;
+}
+
+.clips-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 6px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-small);
+  background: none;
+  color: var(--text);
+  text-align: left;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.clips-row:hover {
+  background: var(--bg-panel-raised);
+}
+
+.clips-row.current {
+  border-color: var(--accent);
+  background: var(--accent-glow);
+}
+
+.clips-row-status {
+  flex: none;
+  width: 18px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.clips-row-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.clips-row-sub {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.clips-row-tags {
+  color: var(--electric);
+}
+
+.clips-row-job {
+  flex: none;
+  font-size: 12px;
+  color: var(--electric);
+}
+
+.st-keep .clips-row-status,
+.clips-counts .st-keep {
+  color: var(--ok);
+}
+
+.st-maybe .clips-row-status,
+.clips-counts .st-maybe {
+  color: var(--warn);
+}
+
+.st-reject .clips-row-status,
+.clips-counts .st-reject {
+  color: var(--error);
+}
+
+.clips-row.st-reject .clips-row-text {
+  opacity: 0.55;
+}
+
+.clips-review {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  min-width: 0;
+  padding: 12px 14px;
+  overflow-y: auto;
+}
+
+/* With a clip open: the part above the decisions scrolls, the decisions stay pinned under it (owner 2026-12-22). */
+.clips-review:has(> .clips-review-scroll) {
+  overflow: hidden;
+  gap: 0;
+}
+.clips-review-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-bottom: 6px;
+}
+.clips-review-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: none;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.clips-placeholder {
+  margin: auto;
+}
+
+.clips-video-wrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  flex: 1 1 auto;
+  min-height: 160px;
+  background: #000;
+  border-radius: var(--radius-small);
+}
+
+.clips-video {
+  width: 100%;
+  height: 100%;
+  max-height: 46vh;
+  object-fit: contain;
+  cursor: pointer;
+}
+
+.clips-video-note {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 8px 12px;
+  background: var(--overlay-dark);
+  font-size: 14px;
+}
+
+.clips-transport {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.clips-transport .btn {
+  white-space: nowrap;
+}
+
+.clips-transport kbd,
+.clips-tags kbd,
+.clips-label kbd,
+.clips-tag-edit kbd {
+  display: inline-block;
+  min-width: 16px;
+  padding: 0 4px;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 16px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* Save frame's short message under the player controls (docs/25 step 3). */
+.clips-frame-msg {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.clips-frame-msg.error {
+  color: var(--error);
+}
+
+.clips-time {
+  min-width: 116px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+
+.clips-sep {
+  width: 1px;
+  height: 22px;
+  margin: 0 4px;
+  background: var(--border);
+}
+
+.mark-action {
+  border-color: var(--error);
+}
+/* "+ Moment" is an AI item (owner 2026-12-05): AI purple like the AI Assist button; its ★ stays moment yellow. */
+.mark-moment {
+  border-color: var(--ai);
+  background: var(--ai-dim);
+  color: var(--ai);
+}
+.mark-moment-star {
+  color: var(--moment);
+}
+
+.clips-status-btn {
+  border: 1px solid var(--border-strong);
+  background: none;
+  color: var(--text);
+}
+
+.clips-status-btn.st-keep.on {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+.clips-status-btn.st-maybe.on {
+  border-color: var(--warn);
+  color: var(--warn);
+}
+
+.clips-status-btn.st-reject.on {
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.clips-timeline {
+  flex: none;
+  padding-top: 22px;
+  /* Nothing on the timeline may ever make the review panel scroll sideways. */
+  overflow-x: clip;
+}
+
+/* Room under the track for the purple AI IN / AI OUT tags, so they never cover the "Keeping" line (owner 2026-12-22). */
+.clips-timeline:has(.clips-ai-ghost) {
+  padding-bottom: 18px;
+}
+
+.clips-timeline.loading {
+  height: 120px;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+}
+
+.clips-tl-box {
+  position: relative;
+  container-type: inline-size;
+  height: 98px;
+  cursor: pointer;
+  user-select: none;
+  touch-action: none;
+}
+
+.clips-strip {
+  height: 56px;
+  background-color: var(--bg-input);
+  background-size: 100% 100%;
+  border-radius: 3px 3px 0 0;
+}
+
+.clips-wave {
+  display: block;
+  width: 100%;
+  height: 42px;
+  background: var(--bg-input);
+  color: var(--electric-dim);
+}
+
+.clips-loud {
+  position: absolute;
+  bottom: 0;
+  width: 2px;
+  height: 10px;
+  margin-left: -1px;
+  background: var(--warn);
+  pointer-events: none;
+}
+
+.clips-dim {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: rgba(4, 8, 15, 0.62);
+  pointer-events: none;
+}
+
+/* The AI's note when it wanted a clip shorter: only a note (the owner's marks were kept), so muted, not a warning. */
+.clips-ai-shortened {
+  color: var(--text-muted);
+}
+
+.clips-kept {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-top: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  pointer-events: none;
+}
+
+.clips-ghost {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 2px dashed var(--electric);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+/* Marks (owner 2026-12-04): each is dragged by its line (pole) or its tab. IN's tab hangs left of its line, OUT's right,
+   so they point inward and never cover each other; ACTION's sits centred, above both. Every line and tab is kept
+   inside the strip (clamped with the box's width, 100cqw), so nothing ever sticks out: no horizontal scrollbar.
+   --p: where the mark is, 0-1 of the clip; --x: that in px; --l: where the 12 px grab area starts. */
+.clips-rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -11px;
+  height: 1px;
+  background: var(--border);
+  pointer-events: none;
+}
+
+/* The rail's click area (docs/20 item 17): the band of the tabs, above the strip. A click there puts ACTION at that
+   time. No z-index: the marks come later in the page, so their tabs and poles stay on top of it. */
+.clips-rail-hit {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -21px;
+  height: 21px;
+  cursor: crosshair;
+}
+
+.clips-handle {
+  --x: calc(var(--p) * 100cqw);
+  --l: clamp(0px, calc(var(--x) - 6px), calc(100cqw - 12px));
+  /* The tab: a pill --w wide; --tl is its left edge, measured from this grab area. */
+  --w: 26px;
+  --tl: calc(clamp(0px, calc(var(--x) + 1.5px - var(--w)), calc(100cqw - var(--w))) - var(--l));
+  position: absolute;
+  top: -21px;
+  bottom: 0;
+  left: var(--l);
+  width: 12px;
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+/* IN's tab ends on the outer edge of its pole (left of it), OUT's starts there (right of it). */
+.clips-handle.out {
+  --w: 34px;
+  --tl: calc(clamp(0px, calc(var(--x) - 1.5px), calc(100cqw - var(--w))) - var(--l));
+}
+
+/* ACTION: centred on its pole, drawn above IN and OUT. Layers (no stacking per mark, so they interleave): every rail
+   gap (3) under every pole (4) under every IN / OUT tab (5); ACTION's pole (6) and tab (7) on top. A mark's own gap
+   can then never bite into the other tab when IN and OUT are close. */
+.clips-handle.action {
+  --w: 52px;
+  --tl: calc(clamp(0px, calc(var(--x) - var(--w) / 2), calc(100cqw - var(--w))) - var(--l));
+}
+
+/* The gap in the rail around IN / OUT: a short panel-coloured strip behind the tab (ACTION has none). */
+.clips-handle::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: calc(var(--tl) - 3px);
+  width: calc(var(--w) + 6px);
+  height: 5px;
+  z-index: 3;
+  background: var(--bg-panel);
+  pointer-events: none;
+}
+
+.clips-handle.action::before {
+  content: none;
+}
+
+/* The pole: BEHIND its tab (never crosses the letters), from the tab's middle down, so it meets the tab at its
+   inner end without a gap and never shows above it. */
+.clips-handle-line {
+  position: absolute;
+  z-index: 4;
+  top: 10px;
+  bottom: 0;
+  left: calc(clamp(0px, calc(var(--x) - 1.5px), calc(100cqw - 3px)) - var(--l));
+  width: 3px;
+  background: var(--electric);
+}
+
+/* Tabs are pills, rounded on both ends. */
+.clips-handle b {
+  position: absolute;
+  z-index: 5;
+  top: 3px;
+  left: var(--tl);
+  box-sizing: border-box;
+  width: var(--w);
+  height: 14px;
+  border-radius: 7px;
+  background: var(--electric);
+  color: var(--bg-app);
+  font-size: 10.5px;
+  line-height: 14px;
+  text-align: center;
+  white-space: nowrap;
+  touch-action: none;
+}
+
+/* A few px more to grab. */
+.clips-handle b::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+}
+
+.clips-handle.action b,
+.clips-handle.action .clips-handle-line {
+  background: var(--error);
+}
+
+.clips-handle.action b {
+  z-index: 7;
+  color: #fff;
+}
+
+.clips-handle.action .clips-handle-line {
+  z-index: 6;
+}
+
+/* Hovering the line or the tab brightens both. */
+.clips-handle:hover .clips-handle-line,
+.clips-handle:hover b,
+.clips-handle.dragging .clips-handle-line,
+.clips-handle.dragging b {
+  filter: brightness(1.35);
+}
+
+.clips-handle:hover .clips-handle-line,
+.clips-handle.dragging .clips-handle-line {
+  box-shadow: 0 0 6px var(--electric-dim);
+}
+
+.clips-playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--text-strong);
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+}
+
+.clips-cutinfo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 14px;
+}
+
+/* Moments (R4 B1): a yellow ★ in its own lane along the bottom of the sound wave, anywhere in the clip, with a faint
+   line up through the wave; dragged to move, clicked to pick. Not on the marker rail: the IN / ACTION / OUT tabs
+   there are drawn on top and would cover (and catch the mouse for) a moment near them, e.g. a second kill. */
+.clips-moment {
+  position: absolute;
+  bottom: 0;
+  z-index: 2;
+  width: 18px;
+  height: 17px;
+  margin-left: -9px;
+  color: var(--moment);
+  font-size: 15px;
+  line-height: 17px;
+  text-align: center;
+  cursor: grab;
+  text-shadow: 0 0 3px rgba(0, 0, 0, 0.9);
+}
+.clips-moment::before {
+  content: "";
+  position: absolute;
+  bottom: 15px;
+  left: 8.5px;
+  width: 1px;
+  height: 26px;
+  background: var(--moment);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.clips-moment.outside {
+  opacity: 0.65;
+}
+.clips-moment.on {
+  color: var(--text-strong);
+  text-shadow: 0 0 6px var(--moment);
+}
+.clips-moment.dragging {
+  cursor: grabbing;
+}
+/* Under the timeline: one chip per moment (go to it, ✕ removes it). */
+.clips-moments {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.clips-moment-chip {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--moment);
+  border-radius: 12px;
+  background: var(--moment-dim);
+  font-size: 12.5px;
+}
+.clips-moment-chip.outside {
+  border-style: dashed;
+}
+.clips-moment-chip.on {
+  box-shadow: 0 0 0 1px var(--moment);
+}
+.clips-moment-chip button {
+  padding: 1px 8px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.clips-moment-chip .clips-moment-x {
+  padding-left: 2px;
+  color: var(--text-muted);
+}
+.clips-moment-chip .clips-moment-x:hover {
+  color: var(--text-strong);
+}
+/* The word box for a new moment (K / + Moment). */
+.clips-moment-ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 2px 0 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--moment);
+  border-radius: 6px;
+  background: var(--moment-dim);
+  font-size: 13px;
+}
+.clips-moment-ask-at {
+  color: var(--moment);
+  font-weight: 700;
+}
+.clips-moment-ask input {
+  width: 190px;
+}
+.clips-moment-tag {
+  padding: 2px 8px;
+}
+
+.clips-badge.warn,
+.clips-warn {
+  color: var(--warn);
+}
+
+.clips-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: flex-end;
+}
+
+.clips-fields .clips-label {
+  flex: 1 1 180px;
+}
+
+.clips-fields .clips-newname {
+  flex: 1.3 1 160px;
+}
+
+/* Keep / Maybe / Reject: always together on one row (owner 2026-12-03); the group wraps as a whole. */
+.clips-decide {
+  display: flex;
+  flex: none;
+  flex-wrap: nowrap;
+  gap: 6px;
+  padding-bottom: 2px;
+}
+
+.clips-decide .btn {
+  white-space: nowrap;
+}
+
+/* The playhead is outside IN-OUT: that part isn't kept. */
+.clips-video-wrap.outside .clips-video {
+  opacity: 0.35;
+}
+
+.clips-notkept {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 3px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-small);
+  background: var(--overlay-dark);
+  color: var(--text-strong);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.clips-mode-words {
+  flex: 0 1 230px;
+  min-width: 0;
+  font-size: 12.5px;
+  line-height: 1.3;
+}
+
+/* With Export and Import beside Process the bar is full: the mode's words go (they're on the buttons' tooltips). */
+@media (max-width: 1600px) {
+  .clips-mode-words {
+    display: none;
+  }
+}
+
+.clips-label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.clips-label input,
+.clips-ai-note,
+.clips-export-brief input,
+.clips-export-brief textarea,
+.clips-settings input:not([type="checkbox"]),
+.clips-settings select {
+  padding: 7px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-small);
+  background: var(--bg-input);
+  color: var(--text-strong);
+  font: inherit;
+  font-size: 15px;
+}
+
+.clips-label input:focus,
+.clips-ai-note:focus,
+.clips-export-brief input:focus,
+.clips-export-brief textarea:focus {
+  outline: none;
+  border-color: var(--electric);
+}
+
+.clips-newname {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding-bottom: 8px;
+  font-size: 14.5px;
+  color: var(--text-strong);
+}
+
+.clips-newname > .ellipsis {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.clips-newname .muted {
+  font-size: 13px;
+}
+
+.clips-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.clips-tag {
+  padding: 4px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+
+.clips-tag.on {
+  border-color: var(--electric);
+  background: rgba(46, 197, 255, 0.14);
+  color: var(--text-strong);
+}
+
+.clips-settings {
+  flex: none;
+  padding: 14px 18px;
+}
+
+.clips-settings-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.9fr 1.1fr 0.8fr;
+  gap: 12px 20px;
+  font-size: 14px;
+}
+
+.clips-settings-grid > label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.clips-check {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 8px !important;
+}
+
+.clips-tag-edit {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.clips-tag-edit > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.clips-tag-edit label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.clips-tag-edit input {
+  width: 108px;
+  font-size: 13.5px !important;
+}
+
+.clips-message {
+  display: flex;
+  flex-wrap: wrap;
+  /* Buttons in the message line sit level with its text (owner 2026-12-22: "Show in folder" sat lower). */
+  align-items: center;
+  gap: 6px 16px;
+  flex: none;
+  font-size: 14px;
+}
+
+.clips-bar {
+  min-height: 70px;
+  gap: 12px;
+  padding: 10px 16px;
+}
+
+.clips-mode {
+  display: flex;
+  flex: none;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-small);
+  overflow: hidden;
+}
+
+.clips-mode .seg {
+  padding: 8px 12px;
+  border: none;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.clips-mode .seg.on {
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.clips-out {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 340px;
+  font-size: 13.5px;
+}
+
+.clips-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 260px;
+  font-size: 14px;
+}
+
+.clips-progress .batch-track {
+  top: 0;
+}
+
+/* The short shortcut line (owner 2026-12-22): six keys with their word, then "All shortcuts". */
+.clips-keys {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  font-size: 12.5px;
+}
+
+.clips-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.clips-key kbd {
+  display: inline-block;
+  min-width: 16px;
+  padding: 0 4px;
+  border: 1px solid var(--border-strong);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 16px;
+  text-align: center;
+  color: var(--text);
+}
+
+.clips-keys .clips-keys-all {
+  padding: 0 6px;
+  font-size: 12.5px;
+}
+
+.clips-keys-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(240px, 1fr));
+  gap: 14px 28px;
+}
+
+.clips-keys-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.clips-keys-group h3 {
+  margin: 0 0 2px;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.clips-keys-group .clips-key {
+  font-size: 13.5px;
+  white-space: normal;
+}
+
+.clips-keys-hint {
+  margin: 14px 0 0;
+  font-size: 12.5px;
+}
+
+/* ---------- Clip Cutter: decisions of 2026-12-04 ---------- */
+
+.clips-list-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.clips-list-buttons .btn.on {
+  color: var(--electric);
+}
+
+.clips-recent {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 260px;
+  margin: 0 0 8px;
+  padding: 6px;
+  overflow-y: auto;
+  border: 1px solid var(--electric-dim);
+  border-radius: var(--radius-small);
+  background: var(--bg-panel-raised);
+}
+
+.clips-recent-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.clips-recent-open {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: 4px 6px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-small);
+  background: none;
+  color: var(--text);
+  text-align: left;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.clips-recent-open:hover:not(:disabled) {
+  border-color: var(--electric-dim);
+}
+
+.clips-recent-open:disabled {
+  cursor: default;
+}
+
+.clips-recent-row.current .clips-recent-open > span:first-child::after {
+  content: "  (open)";
+  color: var(--text-muted);
+}
+
+.clips-recent-open .muted {
+  font-size: 12px;
+}
+
+.clips-row-job.changed {
+  color: var(--warn);
+}
+
+.clips-cutstate {
+  margin-left: 8px;
+  padding: 0 6px;
+  border: 1px solid var(--electric-dim);
+  border-radius: var(--radius-small);
+  color: var(--electric);
+  font-size: 12px;
+  /* Wraps in a narrow window instead of making the panel scroll sideways. */
+  display: inline-block;
+  max-width: 100%;
+}
+
+.clips-cutstate.changed {
+  border-color: var(--warn);
+  color: var(--warn);
+}
+
+/* Precise is the secondary mode: smaller and, when chosen, outlined instead of filled. */
+.clips-mode .seg.secondary {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.clips-mode .seg.secondary.on {
+  background: none;
+  color: var(--electric);
+  box-shadow: inset 0 0 0 1px var(--electric);
+}
+
+.clips-around-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.clips-around-edit > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.clips-around-edit input {
+  width: 64px;
+  font-size: 13.5px !important;
+}
+
+/* Exact copies set aside (docs/19 F) */
+.clips-row.set-aside {
+  opacity: 0.5;
+}
+
+.clips-row.set-aside .clips-row-sub {
+  font-size: 12px;
+}
+
+.clips-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--text);
+}
+
+.clips-copy-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* ---------- Clip Cutter R2a: AI view and Export for AI ---------- */
+
+.clips-ai-toggle {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  padding: 3px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-small);
+  background: var(--overlay-dark);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.clips-ai-toggle.on {
+  border-color: var(--electric);
+  color: var(--electric);
+}
+
+/* Covers the picture exactly; only the box and the bar take the mouse (clicks elsewhere still play/pause). */
+.clips-ai {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.clips-ai-crop {
+  position: absolute;
+  border: 2px dashed var(--electric);
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.35);
+}
+
+.clips-ai-crop > span {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1px 8px;
+  background: var(--overlay-dark);
+  color: var(--electric);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.clips-ai-box {
+  position: absolute;
+  border: 2px solid var(--accent);
+  background: rgba(255, 122, 43, 0.12);
+  cursor: move;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.clips-ai-box.moving {
+  background: rgba(255, 122, 43, 0.22);
+}
+
+.clips-ai-box > span {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  padding: 0 6px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.clips-ai-size {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--accent);
+  background: var(--bg-panel);
+  cursor: nwse-resize;
+}
+
+/* Centred on the picture (the .clips-ai box is the picture itself). */
+.clips-ai-bar {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  width: fit-content;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 4px 3px 10px;
+  border: 1px solid var(--ai);
+  border-radius: var(--radius-small);
+  background: var(--ai-bg-dark);
+  color: var(--ai-light);
+  font-size: 13px;
+  pointer-events: auto;
+}
+/* AI Preview bar in the AI purple scheme (owner 2026-12-05); the box and crop outline on the picture keep their colours. */
+.clips-ai-bar strong {
+  color: var(--ai-light);
+}
+.clips-ai-bar .btn-ghost {
+  color: var(--ai-light);
+}
+.clips-ai-bar .btn-outline {
+  border-color: var(--ai);
+  color: var(--ai-light);
+}
+.clips-ai-bar .btn:hover:not(:disabled) {
+  background: var(--ai-dim);
+  color: var(--text-strong);
+}
+
+.clips-export {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 520px;
+  font-size: 14px;
+}
+
+.clips-export p {
+  margin: 0;
+}
+
+.clips-export-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.clips-export-brief {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.clips-export-brief textarea {
+  resize: vertical;
+  font: inherit;
+  font-size: 14px;
+}
+
+/* Export for AI: cuts that can't go in, games with no kill-feed box (owner 2026-12-04). Never blocking. */
+.clips-export-warn {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border-left: 3px solid var(--warn);
+  border-radius: var(--radius-small);
+  background: var(--bg-panel-raised);
+  font-size: 13px;
+}
+
+.clips-export-warn ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.clips-export-feed-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Clip Cutter R2b: the AI's suggestions (purple), never mistaken for the person's own marks. */
+.clips-ai-span {
+  position: absolute;
+  top: 0;
+  height: 6px;
+  background: var(--ai);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.clips-ai-ghost {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 2px dotted var(--ai);
+  pointer-events: none;
+}
+
+.clips-ai-ghost b {
+  position: absolute;
+  bottom: -18px;
+  left: -2px;
+  padding: 0 4px;
+  border-radius: 2px;
+  background: var(--ai);
+  color: var(--ai-text);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.clips-ai-ghost.out b {
+  left: auto;
+  right: 0;
+}
+
+.clips-ai-ghost.action b {
+  bottom: auto;
+  top: 8px;
+}
+
+.clips-ai-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin-top: 22px;
+  padding: 6px 10px;
+  border: 1px solid var(--ai);
+  border-radius: var(--radius-small);
+  background: var(--ai-dim);
+  font-size: 13px;
+}
+
+.clips-ai-panel.accepted {
+  border-style: dashed;
+}
+
+.clips-ai-panel.rejected {
+  border-color: var(--border);
+  background: none;
+}
+
+.clips-ai-panel-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  min-width: 0;
+}
+
+.clips-ai-panel-text strong {
+  color: var(--ai);
+}
+
+.clips-ai-role {
+  padding: 0 6px;
+  border-radius: 8px;
+  background: var(--ai);
+  color: var(--ai-text);
+  font-size: 12px;
+}
+
+.clips-ai-reason {
+  color: var(--text-strong);
+}
+
+.clips-ai-panel-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.clips-ai-accept {
+  border-color: var(--ai);
+}
+
+.clips-row-ai {
+  flex: none;
+  margin-left: 4px;
+  padding: 0 5px;
+  border: 1px solid var(--ai);
+  border-radius: 8px;
+  color: var(--ai);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.clips-row-ai.accepted {
+  border-style: dashed;
+  opacity: 0.7;
+}
+
+/* In the accepted montage (docs/20): solid purple, its place in the montage. */
+.clips-row-ai.montage {
+  background: var(--ai);
+  color: var(--ai-text);
+  font-weight: 600;
+}
+
+.clips-import {
+  min-width: 600px;
+}
+
+.clips-import-text {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  resize: vertical;
+}
+
+.clips-import-leaving {
+  margin-top: 4px;
+  color: var(--warn);
+}
+
+.clips-import-ok {
+  padding: 8px 10px;
+  border-left: 3px solid var(--ai);
+  border-radius: var(--radius-small);
+  background: var(--ai-dim);
+  font-size: 13px;
+}
+
+/* The kill-feed controls on the picture: one line when they fit; on a small picture the words wrap, never cut off
+   (owner 2026-12-22). */
+.clips-ai-bar {
+  flex-wrap: nowrap;
+  max-width: calc(100% - 16px);
+}
+.clips-ai-bar > span {
+  min-width: 0;
+}
+.clips-ai-bar > .btn {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* This clip's note for the AI (owner 2026-12-22): under the timeline, full width, about 3 lines, AI purple outline.
+   The outline is on the wrap, so the hint line under the text sits inside it and never covers the text. */
+.clips-note-wrap {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  border: 1px solid var(--ai);
+  border-radius: var(--radius-small);
+  background: var(--ai-input-bg);
+}
+.clips-note-wrap:focus-within {
+  border-color: var(--ai-light);
+  box-shadow: 0 0 0 1px var(--ai);
+}
+.clips-note-wrap .clips-ai-note,
+.clips-note-wrap .clips-ai-note:focus {
+  /* 3 lines, also the smallest; taller by dragging the bottom edge (docs/31 #3), never more than 45% of the window. */
+  height: calc(3 * 1.4em + 8px);
+  min-height: calc(3 * 1.4em + 8px);
+  max-height: 45vh;
+  padding: 5px 10px 3px;
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  line-height: 1.4;
+  resize: none;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.clips-note-wrap .clips-ai-note::placeholder {
+  color: var(--ai-placeholder);
+}
+.clips-note-foot {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  padding: 0 10px 3px;
+  font-size: 11.5px;
+  line-height: 15px;
+}
+.clips-note-talk {
+  color: var(--text-muted);
+}
+/* The AI suggestion's 22 px top margin makes room under the timeline; under the note box a normal gap is enough. */
+.clips-note-wrap + .clips-ai-panel {
+  margin-top: 0;
+}
+
+/* The note's counter from 80% of the limit; "Cut at 600 characters" when a paste was too long (docs/20 item 15). */
+.clips-ai-note-count {
+  flex: none;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.clips-ai-note-count.full {
+  color: var(--warn);
+}
+
+/* Clip Cutter row: Precise converted the sound to AAC (review #6); the reason is in the tooltip. */
+.clips-row-note {
+  font-size: 10.5px;
+  padding: 0 4px;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  color: var(--text-muted);
+}
+
+/* Polish pass 1: Export for AI "More options" (PDF, Include clips), closed by default. */
+.clips-export-more {
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+}
+.clips-export-more > summary {
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  margin-bottom: 8px;
+}
+.clips-export-more[open] > summary {
+  color: var(--text);
+}
+.clips-export-more > * + * {
+  margin-top: 10px;
+}
+
+/* Polish pass 1: the line under a question's buttons (the Maybe question). */
+.clips-ask-after {
+  margin: 10px 0 0;
+  text-align: right;
+  font-size: 13px;
+}
+
+/* ---------- Clip Cutter polish pass 2 (docs/05): AI Assist, Recycle Bin, compact badges, bar groups ---------- */
+
+/* AI Assist button: purple outline + light tint, so orange "Cut N clips" stays the main button. */
+.btn-ai {
+  border: 1px solid var(--ai);
+  background: var(--ai-dim);
+  color: var(--ai);
+}
+.btn-ai:hover:not(:disabled),
+.btn-ai.on {
+  background: var(--ai-hover);
+  color: var(--text-strong);
+}
+/* Solid purple only inside the panel (Cut montage). */
+.btn-ai.solid {
+  background: var(--ai);
+  color: var(--ai-text);
+  font-weight: 600;
+}
+.btn-ai.solid:hover:not(:disabled) {
+  filter: brightness(1.1);
+  color: var(--ai-text);
+}
+.clips-assist-status {
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+.clips-assist-wrap {
+  position: relative;
+  flex: none;
+}
+.clips-assist {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 14px);
+  z-index: 40;
+  width: 440px;
+  padding: 14px 16px 6px;
+  border: 1px solid var(--ai);
+  border-radius: 8px;
+  background: var(--ai-panel-bg);
+  box-shadow: var(--ai-panel-shadow);
+}
+.clips-assist::after {
+  content: "";
+  position: absolute;
+  right: 60px;
+  bottom: -8px;
+  width: 14px;
+  height: 14px;
+  border-right: 1px solid var(--ai);
+  border-bottom: 1px solid var(--ai);
+  background: var(--ai-panel-bg);
+  transform: rotate(45deg);
+}
+.clips-assist-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.clips-assist-head strong {
+  color: var(--ai-heading);
+  font: 700 15px var(--font-heading);
+  letter-spacing: 1.5px;
+}
+.clips-assist-lead {
+  margin: 4px 0 8px;
+  font-size: 12.5px;
+}
+.clips-assist-step {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  column-gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--ai-rule);
+}
+.clips-assist-step > strong {
+  align-self: center;
+  color: var(--text-strong);
+  font-size: 14px;
+}
+.clips-assist-step > p,
+.clips-assist-actions {
+  grid-column: 2;
+  margin: 2px 0 0;
+  font-size: 12.5px;
+}
+.clips-assist-tip {
+  font-size: 12px !important;
+}
+/* The song (R4 A): clearly optional, light grey text, no box; its buttons look like links. */
+.clips-assist-song {
+  grid-column: 2;
+  margin-top: 8px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+.clips-assist-song > span:first-child {
+  margin-right: 6px;
+}
+.clips-assist-song-name {
+  color: var(--text);
+}
+.clips-assist-song .btn-link {
+  margin-left: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ai-heading);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.clips-assist-song .btn-link:hover:not(:disabled) {
+  color: var(--ai-heading-hover);
+}
+.clips-assist-song .btn-link:disabled {
+  color: var(--text-muted);
+  cursor: default;
+  text-decoration: none;
+}
+.clips-assist-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.clips-assist-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid var(--ai);
+  border-radius: 50%;
+  color: var(--ai-light);
+  font: 700 13px var(--font-heading);
+}
+.clips-assist-num.done {
+  background: var(--ai);
+  color: var(--ai-text);
+}
+.clips-assist-state {
+  font-size: 12px;
+}
+.clips-assist-done {
+  border: 1px dashed var(--border-strong);
+  background: transparent;
+  color: var(--text-muted);
+}
+.clips-assist-done:hover {
+  border-color: var(--text-muted);
+  color: var(--text);
+}
+.clips-assist-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ai-light);
+  font-size: 13px;
+  cursor: pointer;
+}
+.clips-assist-switch input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.clips-assist-switch i {
+  position: relative;
+  width: 30px;
+  height: 16px;
+  border: 1px solid var(--ai);
+  border-radius: 8px;
+  background: transparent;
+  transition: background var(--motion);
+}
+.clips-assist-switch i::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ai);
+  transition: left var(--motion);
+}
+.clips-assist-switch input:checked + i {
+  background: var(--ai);
+}
+.clips-assist-switch input:checked + i::after {
+  left: 16px;
+  background: var(--ai-text);
+}
+.clips-assist-switch input:focus-visible + i {
+  outline: 2px solid var(--electric);
+}
+
+/* AI Preview on: the chip on the player says so and turns it off. */
+.clips-ai-chip.on {
+  border-color: var(--ai) !important;
+  background: var(--ai-bg-dark) !important;
+  color: var(--ai-light) !important;
+}
+/* Off: grey, but still there (once AI Preview was used): one click turns it back on. */
+.clips-ai-chip.off {
+  border-color: var(--border-strong);
+  color: var(--text-muted);
+}
+
+/* Compact AI badges: "#12" in the montage, a faint "–" when the AI didn't use the clip (no circle). */
+.clips-row-ai.unused {
+  border-color: transparent;
+  opacity: 0.55;
+  font-size: 13px;
+}
+
+/* The status line: one line in the normal window; in a narrow one it wraps between parts. */
+.clips-counts > * {
+  white-space: nowrap;
+}
+.clips-counts-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.clips-counts-link:hover {
+  text-decoration-style: solid;
+}
+
+/* Clickable text (Show file). */
+.clips-link {
+  margin-left: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--electric);
+  font: inherit;
+  cursor: pointer;
+}
+.clips-link:hover {
+  text-decoration: underline;
+}
+.clips-link-btn:not(:disabled) {
+  color: var(--electric);
+}
+
+/* Narrow questions (the Maybe question) and the Recycle Bin dialog. */
+.modal.clips-ask-narrow {
+  width: min(500px, 90vw);
+}
+.modal.clips-trash {
+  width: min(560px, 90vw);
+}
+.clips-trash-list {
+  max-height: 220px;
+  margin: 8px 0 12px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  font-size: 13px;
+}
+.clips-trash-list > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 10px;
+  border-top: 1px solid var(--border);
+}
+.clips-trash-list > div:first-child {
+  border-top: 0;
+}
+.clips-trash-list > div > span:last-child {
+  flex: none;
+}
+
+/* Settings: what "One subfolder per game" makes. */
+.clips-check-sub {
+  display: block;
+  font-size: 12.5px;
+}
+
+/* A narrow window: Settings shows only its gear, Save to shortens (#24). */
+@media (max-width: 1250px) {
+  .clips-bar-label {
+    display: none;
+  }
+  .clips-out {
+    max-width: 200px;
+  }
+}
+
+.clips-list-head strong {
+  white-space: nowrap;
+}
+
+/* The list header: CLIPS (N), Recent, Change on one row; "All clips | Montage (27)" got its own row (owner: squished). */
+.clips-list-head {
+  gap: 8px;
+}
+.clips-show {
+  display: flex;
+  flex: none;
+  align-self: flex-start;
+  /* The same space above and below (owner): the scrolling list stops 8 px under the switch, never touching it. */
+  margin: 8px 4px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-small);
+  overflow: hidden;
+}
+.clips-show .seg {
+  padding: 4px 12px;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.clips-show .seg.on {
+  background: var(--electric-dim);
+  color: var(--text-strong);
+}
+
+/* Under the "All clips | Montage" switch the list starts right at its edge: the switch's own 8 px is the gap. */
+.clips-show + .clips-rows {
+  padding-top: 0;
+}
+
+/* ---------- Narrow file list (fix after docs/26: 1100x700) ----------
+   When the list is narrow, the picture gets smaller and the status moves under the file name, so the name stays
+   readable and nothing overlaps. The list header may wrap its buttons to a second line; its title never breaks. */
+.file-list {
+  container-type: inline-size;
+}
+
+.files-panel .panel-header {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+
+.files-panel .panel-header h2 {
+  flex: 1 0 auto;
+  white-space: nowrap;
+}
+
+@container (max-width: 600px) {
+  .file-row {
+    grid-template-columns: 112px minmax(0, 1fr) 36px;
+    gap: 6px 12px;
+  }
+
+  .file-row .thumb {
+    width: 112px;
+    height: 63px;
+    grid-row: span 2;
+  }
+
+  .file-row .thumb-duration {
+    font-size: 11.5px;
+  }
+
+  .file-row .file-name {
+    font-size: 15.5px;
+  }
+
+  .file-row .file-meta {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .file-row .file-status {
+    grid-column: 2 / 3;
+    grid-row: 2;
+  }
+
+  .file-row .row-menu-wrap {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .file-row .row-extras,
+  .file-row .failure-box {
+    grid-column: 2 / 4;
+  }
+}
+
+/* Segmented choices (fix after docs/26): never wider than their row. Four or more (Shrink's Quality) become two rows
+   of two when one row has no room, so every choice is fully visible and none touches the edge. */
+.option-control {
+  min-width: 0;
+}
+
+.segmented-wrap {
+  container-type: inline-size;
+}
+
+.segment {
+  min-width: 0;
+  text-align: center;
+}
+
+@container (max-width: 400px) {
+  .segmented-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--border-strong);
+  }
+
+  .segmented-grid .segment {
+    border-right: 0;
+  }
+}
+
+/* ---------- docs/27 #2: the batch bar in a small window ---------- */
+
+/* At normal size the buttons sit in the bar's own row, exactly as before. */
+.batch-actions {
+  display: contents;
+}
+
+@media (max-width: 1240px) {
+  /* Status first, readable; the buttons stay together and move to a second line, right-aligned, when they don't
+     fit beside it. Nothing overlaps or squeezes into one word per line. */
+  .batch-bar {
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    padding: 12px 16px;
+  }
+
+  .batch-bar > .bar-divider.tall {
+    display: none;
+  }
+
+  .batch-title {
+    flex: 1 1 230px;
+    max-width: none;
+  }
+
+  .batch-title strong {
+    font-size: 16px;
+  }
+
+  .batch-progress {
+    flex: 1 1 220px;
+    min-width: 180px;
+  }
+
+  .batch-stats {
+    font-size: 14px;
+  }
+
+  .batch-spacer {
+    display: none;
+  }
+
+  .batch-actions {
+    display: flex;
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-left: auto;
+  }
+
+  .batch-actions .btn {
+    white-space: nowrap;
+  }
+
+  /* Smaller buttons so the status and the buttons usually fit in two calm rows (status, then buttons), or in one
+     row while converting. */
+  .batch-bar .btn-big {
+    min-width: 0;
+    padding: 9px 15px;
+    font-size: 15.5px;
+  }
+
+  .batch-bar > svg {
+    display: none;
+  }
+
+  .batch-stats {
+    white-space: normal;
+    max-width: 180px;
+  }
+
+  .batch-progress {
+    flex-basis: 160px;
+    min-width: 150px;
+  }
+
+  .batch-title {
+    flex-basis: 180px;
+  }
+
+  .batch-actions .sample-reason {
+    max-width: 240px;
+  }
+
+  .pause-note {
+    position: static;
+    flex-basis: 100%;
+    text-align: right;
+  }
+}
+
+/* ---------- docs/33: a label never leaves its button in the batch bar ---------- */
+
+/* .btn-big's own min-width let a full bar squeeze a button to less than its words. The sentence gives way first (down
+   to 180px); if that isn't enough, ToolScreen's useTightBar adds "tight". */
+.batch-bar:not(.clips-bar) .btn,
+.batch-bar:not(.clips-bar) .btn svg,
+.batch-bar:not(.clips-bar) > svg {
+  flex-shrink: 0;
+}
+
+@media not all and (max-width: 1240px) {
+  .batch-bar:not(.tight) > .batch-title.wide {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .batch-bar:not(.tight) .sample-reason {
+    min-width: 180px;
+  }
+}
+
+/* The first line: icon, title, sentence (or progress and time left). Then all the buttons, right-aligned, the size they
+   have in a small window. */
+.batch-bar.tight {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 5px 14px;
+  padding: 10px 18px 12px;
+}
+
+.batch-bar.tight::after {
+  content: "";
+  order: 1;
+  flex: 0 0 100%;
+}
+
+.batch-bar.tight .batch-actions {
+  display: contents;
+}
+
+.batch-bar.tight .batch-actions .btn {
+  order: 2;
+  margin-top: 5px;
+}
+
+.batch-bar.tight > .batch-spacer,
+.batch-bar.tight > .bar-divider.tall {
+  display: none;
+}
+
+.batch-bar.tight > .batch-title.wide {
+  flex: 0 0 auto;
+  max-width: 100%;
+  margin-right: auto;
+}
+
+.batch-bar.tight .batch-actions .sample-reason {
+  flex: 1 1 180px;
+  max-width: none;
+}
+
+.batch-bar.tight .btn-big {
+  min-width: 0;
+  padding: 9px 15px;
+  font-size: 15.5px;
+}
+
+.batch-bar.tight > .pause-note {
+  position: static;
+  order: 3;
+  flex: 0 0 100%;
+  text-align: right;
+}
+
+/* ---------- docs/27 #3: Start, Files with one or two items ---------- */
+
+/* The same picture size as a tool's file rows (168x94), the name bigger and bolder under it. Three or more items keep
+   the compact list above. */
+.start-files.few {
+  gap: 12px;
+  max-height: none;
+}
+
+.start-files.few li {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.start-files.few .start-file-thumb {
+  flex: none;
+  width: 168px;
+  height: 94px;
+}
+
+.start-files.few .start-file-text {
+  width: 100%;
+}
+
+.start-files.few .start-file-name {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.start-files.few .start-file-text .muted {
+  font-size: 13px;
+}
+
+/* A low window: a smaller picture beside the name (up to two lines, broken between words), so two items take about
+   the room of three compact rows and Saved presets still fits below. */
+@media (max-height: 760px) {
+  .start-files.few {
+    gap: 8px;
+  }
+
+  .start-files.few li {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .start-files.few .start-file-thumb {
+    width: 100px;
+    height: 56px;
+  }
+
+  .start-files.few .start-file-name {
+    display: -webkit-box;
+    font-size: 14.5px;
+    white-space: normal;
+    overflow-wrap: break-word;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  .start-files.few .start-file-text .muted {
+    font-size: 12px;
+  }
+}
+
+/* The wizard's recommended answer: a small orange tag after its words (docs/27 #3). */
+.tag-recommended {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 7px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  vertical-align: 2px;
+}
+
+/* ---------- docs/27 #5: one tab per tool, nothing jumps ---------- */
+
+/* The title line beside a section's heading: the same height on every tab (two lines at most, then "…"). */
+.section-heading {
+  height: 48px;
+}
+
+.section-heading .page-heading-sub {
+  display: -webkit-box;
+  overflow: hidden;
+  line-height: 1.25;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* Each tool's intro row inside a section: Back (a page), its one line, its secondary button. Fixed height. */
+.tool-intro {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  height: 34px;
+  margin-top: -4px;
+  min-width: 0;
+}
+
+.tool-intro-line {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.tool-intro-back,
+.tool-intro-action {
+  flex: none;
+}
+
+@media (max-width: 1240px) {
+  .section-heading .page-heading-sub {
+    font-size: 16px;
+  }
+
+  .tool-intro {
+    height: 40px;
+  }
+
+  .tool-intro-line {
+    font-size: 13px;
+  }
+}
+
+/* docs/27 #4: room for "Recommended settings" and preset names in the Preset row (its label is short). */
+.option-row.preset-row {
+  grid-template-columns: 64px 1fr;
+}
+
+@media (max-width: 1240px) {
+  .option-row.preset-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  /* A section's tip: one short "Tip" with the whole text on hover, so the tab row stays one line. */
+  .section-tip-full {
+    display: none;
+  }
+}
+
+.section-tip-short {
+  display: none;
+  cursor: help;
+}
+
+@media (max-width: 1240px) {
+  .section-tip-short {
+    display: inline;
+    color: var(--electric);
+    font-size: 13px;
+  }
+}
+
+/* ---------- docs/27 #10: Inspect, see the moment ---------- */
+
+/* The file's picture at the top left of the file bar, the size of the tools' file rows. */
+.inspect-bar-body .inspect-thumb {
+  flex: none;
+}
+
+.inspect-bar-body .inspect-file {
+  flex: 1 1 200px;
+}
+
+/* A graph the line runs across: click or drag anywhere on it. */
+.moment-track {
+  position: relative;
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+}
+
+.moment-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  /* White, like Clip Cutter's playhead. */
+  border-left: 2px solid var(--text-strong);
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+}
+
+/* Below the labels in the graphs' top left corner ("22 kHz", "5400 kb/s"), above the 16 kHz line (docs/29 #5). */
+.moment-chip {
+  position: absolute;
+  top: 17px;
+  line-height: 16px;
+  left: 4px;
+  padding: 0 5px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.75);
+  color: var(--text-strong);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Near the right edge the time sits on the left of the line. */
+.moment-chip.left {
+  left: auto;
+  right: 6px;
+}
+
+/* docs/28 #1: "Look closer", one full-width box: the graphs on the left, the video on the right. docs/30 #10: the
+   video gets a little over half the width, the graphs stretch to the picture's height, and under them, side by side,
+   the graphs' text and "Video at". */
+.look-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 8px 18px;
+}
+
+/* In a small window the video can't be as tall as the graphs either way, so the graphs get the room. */
+@media (max-width: 1360px) {
+  .look-body {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  }
+}
+
+.look-body.no-video {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.look-graphs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.look-graph {
+  display: flex;
+  flex: 11 1 auto;
+  flex-direction: column;
+}
+
+.look-graph-sound {
+  flex-grow: 14;
+}
+
+/* The least heights; what room is left beside the video is shared out. */
+.look-graph .moment-track {
+  flex: 1 0 auto;
+  min-height: 102px;
+}
+
+.look-graph .moment-track.spectrum {
+  min-height: 140px;
+}
+
+/* A sound file has no video to match. */
+.look-body.no-video .moment-track.spectrum {
+  min-height: 220px;
+}
+
+.look-note {
+  grid-row: 2;
+  margin: 0;
+}
+
+.look-body.no-video .look-note {
+  margin-top: 4px;
+}
+
+.look-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 6px;
+}
+
+.look-heading h3 {
+  margin: 0;
+  color: var(--text-strong);
+  font-size: 14px;
+}
+
+/* The picture beside the graphs, "Video at" beside the graphs' text. */
+.look-side {
+  display: grid;
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  grid-template-rows: subgrid;
+  align-items: start;
+  min-width: 0;
+}
+
+.moment-caption {
+  margin: 0;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A small window: the video stays at the top, with "Video at" right under it. */
+@media (max-width: 1360px) {
+  .look-side {
+    display: block;
+  }
+
+  .moment-caption {
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .look-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* One column: the video above the graphs. */
+  .look-side {
+    grid-row: 1;
+    grid-column: 1;
+    max-width: 420px;
+  }
+
+  .look-graphs {
+    grid-row: 2;
+  }
+
+  .look-note {
+    grid-row: 3;
+  }
+}
+
+.moment-picture {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-small);
+  background: #000;
+}
+
+.moment-picture video,
+.moment-picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.moment-none {
+  padding: 0 12px;
+  color: var(--text);
+  text-align: center;
+}
+
+.moment-busy {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.75);
+  color: var(--text-strong);
+  font-size: 12px;
+}
+
+.inspect-nosound {
+  margin: 0;
+}
+
+/* docs/27 #11: Ask an AI's "What should it do?" box, above the request. */
+.askai-what {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 14px 18px 0;
+  color: var(--text-strong);
+  font-weight: 600;
+}
+
+.askai-what textarea {
+  resize: vertical;
+  min-height: 64px;
+  padding: 8px 10px;
+  border: 1px solid var(--ai);
+  border-radius: var(--radius-small);
+  background: var(--bg-input);
+  color: var(--text);
+  font: inherit;
+  font-weight: 400;
+}
+
+/* docs/28 #2: Ask an AI, the request folded away, and the purple "Request copied" line above the Command box. */
+.askai-modal {
+  width: min(640px, 90vw);
+}
+
+.askai-modal .modal-actions {
+  padding-top: 14px;
+}
+
+.askai-show {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  margin: 12px 18px 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.askai-show:hover {
+  color: var(--text-strong);
+}
+
+.askai-failed {
+  margin: 10px 18px 0;
+}
+
+.askai-request {
+  min-height: 80px;
+  margin-bottom: 0;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+.askai-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--ai);
+  border-radius: var(--radius-small);
+  background: var(--ai-dim);
+  color: var(--ai-light);
+}
+
+.askai-line > span {
+  flex: 1 1 260px;
+}
+
+.askai-line .askai-request {
+  flex: 1 1 100%;
+  max-height: 200px;
+  margin: 0;
+}
+
+/* docs/28 #5: tick boxes (Voice effects' Effect list): the label above, compact rows. */
+.option-row-stacked {
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.multi-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.multi-item {
+  align-items: center;
+  padding: 4px 10px;
+}
+
+.multi-item input {
+  display: block;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: inherit;
+}
+
+.multi-text {
+  line-height: 1.3;
+}
+
+.multi-text strong {
+  margin-right: 4px;
+  color: var(--text-strong);
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.multi-text small {
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+/* A short window: less space above the list, so more effects show without scrolling. */
+@media (max-height: 760px) {
+  .settings-body:has(.multi-list) .preset-row {
+    gap: 2px;
+    padding: 2px 0 4px;
+    border-bottom: 0;
+  }
+
+  .settings-body:has(.multi-list) .remember-note {
+    margin: 0 0 2px;
+  }
+
+  .option-row-stacked {
+    gap: 4px;
+    padding: 4px 0 8px;
+  }
+
+  .multi-item {
+    padding: 3px 10px;
+  }
+}
+
+/* docs/29 #1: File name → My own…, the pattern box under the choice. */
+.file-name-own {
+  margin-top: 8px;
+}
+
+.file-name-result {
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+/* docs/29 #3: Clear list while there is nothing to clear: not shown, but nothing moves when it appears. */
+.btn-kept-place {
+  visibility: hidden;
+}
+
+/* In a small window the size goes under the count and the buttons are a little narrower, so all of them fit on one line
+   with files or without, and the list never moves down. */
+@media (max-width: 1340px) {
+  .files-panel .panel-header h2 {
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 38px;
+    gap: 0;
+    font-size: 19px;
+    line-height: 1.15;
+  }
+
+  .files-panel .panel-header h2 .muted-strong {
+    font-size: 14px;
+  }
+
+  .files-size-dot {
+    display: none;
+  }
+
+  .files-panel .header-actions {
+    gap: 8px;
+  }
+
+  .files-panel .header-actions .btn {
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+}
+
+/* In a small window the output bar's lines go, so the file name keeps its room beside the longer Save to (docs/29 #2). */
+@media (max-width: 1240px) {
+  .output-bar {
+    gap: 9px;
+    padding: 12px 14px;
+  }
+
+  .output-bar > .bar-divider,
+  .output-bar > svg:first-child {
+    display: none;
+  }
+}
+
+/* ---------- docs/36: easy setup ---------- */
+
+.setup-other {
+  align-self: flex-start;
+  font-size: 12.5px;
+  color: var(--electric);
+  text-underline-offset: 2px;
+}
+
+.facts dd.setup-card {
+  word-break: normal;
+  overflow-wrap: break-word; /* the facts list breaks file paths anywhere; these are sentences */
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.driver-help {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0;
+  color: var(--text-strong);
+}
+
+.hw-list + .driver-help {
+  margin: 10px 0;
+}
+
+/* A gray GPU: the choice is dimmed, the reason and its Settings link stay easy to read. */
+.radio.disabled {
+  opacity: 1;
+}
+
+.radio.disabled .radio-dot {
+  opacity: 0.45;
+}
+
+.radio.disabled .radio-text {
+  color: var(--text-muted);
+}
+
+/* In a narrow window the reason wraps, so its Settings link is never cut off. */
+.radio.disabled,
+.radio.disabled .radio-text,
+.radio.disabled .radio-text small {
+  min-width: 0;
+  white-space: normal;
+}
+
+/* "This FFmpeg can't read animated WebP": its button and the short line beside it. */
+.newer-ffmpeg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
