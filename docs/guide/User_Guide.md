@@ -21,7 +21,7 @@ Nothing is installed into Windows. To remove the app, delete its folder. Your se
 
 ### "Windows protected your PC"
 
-The app is not code-signed (signing costs money every year), so Windows SmartScreen may warn you the first time. Click **More info**, then **Run anyway**. You only need to do this once per download.
+The app is not code-signed (signing costs money every year), so Windows SmartScreen may warn you the first time. Click **More info**, then **Run anyway**, but only if the file came from the app's GitHub page. You only need to do this once per download.
 
 ### First start: setting up FFmpeg
 
@@ -65,7 +65,7 @@ Every tool follows the same steps:
 
 ### The queue
 
-Files are converted one at a time (a CPU encode already uses every core). While a file is being made, the bar says "Converting" and its name, and you can **Pause** (stops after the current file; **Resume** continues), **Cancel** one file or all of them, and **Retry failed** ones. The bar at the bottom shows "File 2 of 5", the total progress (with the Langolier chomping along, eating the film frames ahead of him; with Windows "Show animations" off he sits still), and after the first file an estimate of the total size. Closing the window while converting asks first. When a batch ends, **Open folder** in the bar shows the last file made, and the bar sums it up, for example "Batch finished: 3 converted · 1 already done · 1 skipped": *already done* means its new file was already there from an earlier run; *skipped* means there was nothing to do (for example a video with no sound to remove: its row says why).
+Files are converted one at a time (a CPU encode already uses every core). While a file is being made, the bar says "Converting" and its name, and you can **Pause** (stops after the current file; **Resume** continues), **Cancel** one file or all of them, and **Retry failed** ones. The bar at the bottom shows "File 2 of 5", the total progress (with the mascot chomping along, eating the film frames ahead of him; with Windows "Show animations" off he sits still), and after the first file an estimate of the total size. Closing the window while converting asks first. When a batch ends, **Open folder** in the bar shows the last file made, and the bar sums it up, for example "Batch finished: 3 converted · 1 already done · 1 skipped": *already done* means its new file was already there from an earlier run; *skipped* means there was nothing to do (for example a video with no sound to remove: its row says why).
 
 Each tool's bar is about that tool: when nothing is converting, it shows that tool's own last batch (its summary, sizes and **Retry failed**, which retries only that tool's files), or "3 files" when it has no batch yet. While anything converts, every page shows the bar and which file is being done, so you can see it from any tool. In a small window the buttons move to their own row and get smaller, so nothing overlaps. When **Start** is gray, the bar says why (for example "Nothing left to do here: every file is done or can't be read. Add more files.").
 
@@ -385,7 +385,7 @@ Swaps the sound of a finished MP4 for another audio file, without re-encoding an
 
 The quick look (a second or two) reads the file's details and the start of the file: codecs, size, tracks and languages, the settings x264/x265 wrote inside the video, the software that made or last saved it (YouTube, HandBrake, OBS, Adobe, Apple, DaVinci Resolve, FFmpeg-based tools…), the earliest date the copy could be from (from the FFmpeg version that wrote it), the device and GPS location if recorded (a privacy warning: remove metadata before sharing), date clues (a copied file has "Created" later than "Modified"), and whether an MP4 is arranged for streaming ("fast start").
 
-**Deep scan** (a button) reads the whole file once: interlacing, black bars (with the crop that removes them), black and frozen stretches (black at chapter starts is marked as normal), scene cuts, how many new pictures per second really appear (animation "on twos"), whether the frame rate is steady or variable (allowing for MKV's millisecond rounding), loudness (with what is normal for TV, film and online video), silent surround channels, the highest frequency the sound reaches (low treble is explained: a low bitrate per channel, or an earlier lossy copy), bitrate over time (a graph) and keyframe spacing. It also measures the real bitrate of each track and warns when an MKV's statistics tags describe an earlier version of the file. While it runs, the same Langolier progress bar as in the other tools shows how far it is (with Windows "Show animations" off, the Langolier stays still).
+**Deep scan** (a button) reads the whole file once: interlacing, black bars (with the crop that removes them), black and frozen stretches (black at chapter starts is marked as normal), scene cuts, how many new pictures per second really appear (animation "on twos"), whether the frame rate is steady or variable (allowing for MKV's millisecond rounding), loudness (with what is normal for TV, film and online video), silent surround channels, the highest frequency the sound reaches (low treble is explained: a low bitrate per channel, or an earlier lossy copy), bitrate over time (a graph) and keyframe spacing. It also measures the real bitrate of each track and warns when an MKV's statistics tags describe an earlier version of the file. While it runs, the same progress bar with the mascot as in the other tools shows how far it is (with Windows "Show animations" off, the mascot stays still).
 
 **The file's picture** shows at the top left as soon as the file is read (the same size as in the tools' file rows); sound files show the sound icon.
 
@@ -533,7 +533,7 @@ Set this on that one folder only, not again on the show folders inside it. Keep 
 - **The GPU choice is gray in Shrink.** The hardware test didn't pass for your card, or your FFmpeg build lacks that encoder. The line says why in a few words; Settings shows the full reason.
 - **A file was skipped.** Its output already exists (the app never overwrites), or the row says why (for example "no text subtitles").
 - **Picture subtitles were left out.** MP4 can't hold Blu-ray/DVD picture subtitles. Choose Subtitles "Keep all as-is" (saves MKV) or File type MKV.
-- **The app won't start: Windows protected your PC.** More info → Run anyway (the app is not code-signed).
+- **The app won't start: Windows protected your PC.** More info → Run anyway, but only if the file came from the app's GitHub page (the app is not code-signed).
 - **Not enough space.** The app stops before starting when a drive has under 500 MB free. Free some space or choose another Save to folder.
 - **One of my own tools failed.** The row shows the reason and FFmpeg's last lines. **Copy failure report** copies everything an AI assistant needs; paste it with your question. Typos in option names and filters are the usual cause.
 - **Something else failed.** Open the row menu → **Show log**. The last lines usually say why. You can paste the log, this guide and an Inspect report into an AI assistant.
@@ -542,4 +542,4 @@ Set this on that one folder only, not again on the show folders inside it. Keep 
 
 ## About this app
 
-Spicy Spleen Media Toolkit is free software under the GNU General Public License v3 or later. The Spicy Spleen name, the Langolier mascot and the logo are © Spicy Spleen, all rights reserved; modified versions must use their own name and artwork. The app uses FFmpeg, which you download yourself; FFmpeg is a trademark of Fabrice Bellard. Stream Deck and Elgato are trademarks of Corsair Memory, Inc.; YouTube is a trademark of Google LLC; this app is not made or endorsed by them.
+Spicy Spleen Media Toolkit is free software under the GNU General Public License v3 or later. The Spicy Spleen name, the Spicy Spleen mascot and the logo are © Spicy Spleen, all rights reserved; modified versions must use their own name and artwork. The app uses FFmpeg, which you download yourself; FFmpeg is a trademark of Fabrice Bellard. Stream Deck and Elgato are trademarks of Corsair Memory, Inc.; YouTube is a trademark of Google LLC; this app is not made or endorsed by them.

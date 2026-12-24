@@ -24,7 +24,7 @@ Nothing is installed into Windows. To remove the app, delete it. Your settings a
 
 ### "Windows protected your PC"
 
-Windows may show this the first time, because the app isn't signed (a signature costs money every year). Click **More info**, then **Run anyway**.
+Windows may show this the first time, because the app isn't signed (a signature costs money every year). Click **More info**, then **Run anyway**, but only if the file came from this GitHub page.
 
 To check that your download is the real file, open PowerShell in its folder and run `Get-FileHash` followed by the file name. The SHA-256 must be:
 
@@ -88,7 +88,7 @@ Both look about the same at each quality step. NVIDIA is much faster, and the CP
 
 ### Does it send my videos anywhere?
 
-No. Everything is converted on your own PC. Only Media Organizer uses the internet, to look up episode titles on TMDB or TVmaze.
+No. Everything is converted on your own PC, and your videos are never uploaded. Only Media Organizer uses the internet, to look up shows and episode titles on TMDB or TVmaze. The FFmpeg download opens in your browser.
 
 ### How do I find out what a video file is and where it came from?
 
@@ -97,6 +97,17 @@ Drop it on **Inspect**. It shows the format, the sound, the dates and clues abou
 ![Inspect: what the app found in a game clip](pictures/inspect.png)
 
 There is more in the [user guide](docs/guide/User_Guide.md). The download has it too, also as a PDF.
+
+## Found a bug?
+
+Open an [issue](../../issues) and write:
+
+- your Windows version
+- the app version (it's on the **About** screen)
+- what you did, and what happened
+- if a conversion failed: click **Failed · Why?** on its row, press **Copy failure report** and paste the text
+
+**Read the report before you post it:** it can show folder and file names. Please don't post private videos.
 
 ## Measured results
 
@@ -123,7 +134,7 @@ The app was built with an AI (Claude) and designed by Spicy Spleen.
 
 The app's code is free software under the **GNU General Public License v3.0 or later** (see [LICENSE](LICENSE)).
 
-**The branding is not covered by that license.** The Spicy Spleen name, the Langolier mascot and the logo (everything in `docs/brand/` and the artwork in `assets/` and `build/`) are © Spicy Spleen, all rights reserved. Anyone distributing a modified version must use their own name and artwork.
+**The branding is not covered by that license.** The Spicy Spleen name, the Spicy Spleen mascot and the logo (everything in `docs/brand/` and the artwork in `assets/` and `build/`) are © Spicy Spleen, all rights reserved. Anyone distributing a modified version must use their own name and artwork.
 
 FFmpeg is a separate program, licensed under the LGPL 2.1 or later (builds with x264/x265 are GPL); FFmpeg is a trademark of Fabrice Bellard. Third-party packages shipped with the app are listed in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt). Stream Deck and Elgato are trademarks of Corsair Memory, Inc.; YouTube is a trademark of Google LLC; this app is not made or endorsed by them.
 
