@@ -1,6 +1,6 @@
-# Spicy Spleen Media Toolkit <img src="pictures/mascot-title.webp" width="360" align="center" alt="The Spicy Spleen mascot eating film frames along the app's progress bar">
+<h1><img src="pictures/mascot-header.webp" width="100%" alt="Spicy Spleen Media Toolkit"></h1>
 
-A free Windows app that makes videos smaller, fits them under a size limit such as Discord's, and cuts the best parts from your clips without losing quality.
+Spicy Spleen Media Toolkit is a free Windows app that makes videos smaller, fits them under a size limit such as Discord's, and cuts the best parts from your clips without losing quality.
 It also names TV shows for Plex, Kodi and Jellyfin, fixes and extracts sound, converts pictures, makes Stream Deck and OBS media, and shows what is inside a file.
 
 ![Shrink: three game clips in the list, with the quality settings beside them](pictures/shrink.png)
