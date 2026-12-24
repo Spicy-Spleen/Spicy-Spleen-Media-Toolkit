@@ -1,5 +1,7 @@
 # Spicy Spleen Media Toolkit
 
+![The Spicy Spleen mascot eating film frames along the app's progress bar](pictures/mascot-progress.webp)
+
 A free Windows app that makes videos smaller, fits them under a size limit such as Discord's, and cuts the best parts from your clips without losing quality.
 It also names TV shows for Plex, Kodi and Jellyfin, fixes and extracts sound, converts pictures, makes Stream Deck and OBS media, and shows what is inside a file.
 
@@ -64,6 +66,18 @@ Open **Clip Cutter** and choose your folder of clips. Press **I** where the part
 
 ![Clip Cutter: a clip with its IN, ACTION and OUT marks](pictures/clip-cutter.png)
 
+### How do I make a montage from my game clips?
+
+Mark the clips you like in **Clip Cutter**, then open **AI Assist**. It packs still pictures of your clips, with your marks and notes, into a folder. Give that folder to an AI you choose, such as Claude. It picks the clips and the order, and you load its plan back into the app. You can accept it all at once or go through it clip by clip.
+
+**Cut montage** then saves the pieces in a folder, numbered in order and ready for your video editor. If you add a song before you make the folder for the AI, the plan can follow the beat, and the lyrics too if you have a lyrics file (`.lrc` or `.srt`).
+
+This is optional. The app has no AI inside and sends nothing to an AI by itself. Your recordings aren't in the package, unless you choose to add copies of your finished cuts.
+
+![Clip Cutter with AI Assist open: a plan is loaded, with purple marks on the timeline and montage numbers in the list](pictures/ai-montage.png)
+
+**See one made this way:** [my Predecessor montage](https://youtu.be/WWybz0515w8). The AI picked the clips and their order, and I finished the edit by hand in a video editor.
+
 ### How do I name TV shows for Plex, Kodi and Jellyfin?
 
 Open **Media Organizer**, drop the folder with the episodes and pick the show. You see every new name before anything happens. Then press **Rename**. **Undo this job** puts everything back.
@@ -81,6 +95,10 @@ Open **Utilities**, then **Change file type**. The picture is copied as it is, s
 ### How do I get the sound out of a video, or remove it?
 
 Open **Audio**. **Extract** saves the sound as M4A or MP3. **Remove sound** makes a copy of the video without it.
+
+### What if the app can't do what I need?
+
+Open **Command Builder** and make your own tool. Paste an FFmpeg command, or press **Ask an AI** and type what you want: it copies a ready-made request, and you paste the command the AI gives you back in.
 
 ### Should I use the CPU or my NVIDIA card?
 
@@ -134,7 +152,7 @@ The app was built with an AI (Claude) and designed by Spicy Spleen.
 
 The app's code is free software under the **GNU General Public License v3.0 or later** (see [LICENSE](LICENSE)).
 
-**The branding is not covered by that license.** The Spicy Spleen name, the Spicy Spleen mascot and the logo (everything in `docs/brand/` and the artwork in `assets/` and `build/`) are © Spicy Spleen, all rights reserved. Anyone distributing a modified version must use their own name and artwork.
+**The branding is not covered by that license.** The Spicy Spleen name, the Spicy Spleen mascot and the logo (everything in `docs/brand/`, the artwork in `assets/` and `build/`, and the mascot animation in `pictures/`) are © Spicy Spleen, all rights reserved. Anyone distributing a modified version must use their own name and artwork.
 
 FFmpeg is a separate program, licensed under the LGPL 2.1 or later (builds with x264/x265 are GPL); FFmpeg is a trademark of Fabrice Bellard. Third-party packages shipped with the app are listed in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt). Stream Deck and Elgato are trademarks of Corsair Memory, Inc.; YouTube is a trademark of Google LLC; this app is not made or endorsed by them.
 
