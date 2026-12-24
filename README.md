@@ -1,6 +1,4 @@
-# Spicy Spleen Media Toolkit
-
-![The Spicy Spleen mascot eating film frames along the app's progress bar](pictures/mascot-progress.webp)
+# Spicy Spleen Media Toolkit <img src="pictures/mascot-title.webp" width="360" align="center" alt="The Spicy Spleen mascot eating film frames along the app's progress bar">
 
 A free Windows app that makes videos smaller, fits them under a size limit such as Discord's, and cuts the best parts from your clips without losing quality.
 It also names TV shows for Plex, Kodi and Jellyfin, fixes and extracts sound, converts pictures, makes Stream Deck and OBS media, and shows what is inside a file.
